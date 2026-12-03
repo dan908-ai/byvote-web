@@ -20,7 +20,7 @@
                 <h2 class="text-lg font-semibold">Cari pengguna</h2>
                 <form method="GET" action="{{ route('admin.index', 'akun') }}" class="mt-4 flex gap-2" role="search">
                     <label for="q" class="sr-only">Nama atau nomor</label>
-                    <input id="q" name="q" value="{{ $term }}" class="input flex-1" placeholder="Nama atau nomor by.U" autocomplete="off">
+                    <input id="q" name="q" value="{{ $term }}" class="input flex-1" placeholder="Nama atau nomor HP" autocomplete="off">
                     <button class="btn btn-dark" aria-label="Cari"><x-icon name="search" size="16" /></button>
                 </form>
                 <ul class="mt-4 divide-y divide-line">

@@ -8,7 +8,7 @@
         <div class="relative overflow-hidden rounded-card bg-gradient-to-b from-blue to-blue-deep p-5 pb-6 text-white">
             <img src="{{ asset('img/illus/cloud.webp') }}" alt="" width="220" height="120" class="drift absolute -top-4 -right-10 w-40 opacity-50" aria-hidden="true">
             <p class="enter relative inline-flex items-center gap-1.5 rounded-control bg-yellow px-2.5 py-1 text-[11px] font-semibold text-navy"><x-icon name="gift" size="12" />Nomor baru? 2 suara gratis</p>
-            <h1 class="enter-rise relative mt-4 text-[40px] leading-[1.05] font-semibold tracking-[-0.03em]">Beli by.U, dapat <em>suara</em>, dukung jagoanmu</h1>
+            <h1 class="enter-rise relative mt-4 text-[40px] leading-[1.05] font-semibold tracking-[-0.03em]">Beli kuota, dapat <em>suara</em>, dukung jagoanmu</h1>
             <p class="enter-rise relative mt-3 text-sm leading-relaxed">Kuota yang kamu beli kini ikut jadi suara. Minimal 2 suara di setiap transaksi.</p>
             <div class="enter relative mt-5 grid grid-cols-2 gap-2.5" style="--i:3">
                 <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg px-3 text-[15px]">Mulai vote <x-icon name="arrow-up-right" size="16" /></a>
@@ -32,7 +32,7 @@
         @else
             <a href="{{ route('login') }}" class="enter mt-3 flex items-center gap-3 rounded-card bg-navy p-4 text-white" style="--i:5">
                 <span class="grid size-10 place-items-center rounded-control bg-yellow text-navy"><x-icon name="gift" size="18" /></span>
-                <span class="flex-1"><span class="block text-xs text-white/75">Nomor by.U baru</span><span class="text-lg font-bold">+2 suara sambutan</span></span>
+                <span class="flex-1"><span class="block text-xs text-white/75">Pengguna baru</span><span class="text-lg font-bold">+2 suara sambutan</span></span>
                 <span class="btn btn-primary btn-sm">Klaim</span>
             </a>
         @endauth
@@ -57,7 +57,7 @@
                 Musim Vote 2026 · 2 suara gratis untuk nomor baru
             </p>
             <h1 class="h-display enter-rise mx-auto mt-6 max-w-[760px] [text-shadow:0_2px_24px_rgb(0_80_140/0.22)]">
-                Beli by.U, Dapat <em>Suara</em>, Dukung <em>Jagoanmu</em>
+                Beli Kuota, Dapat <em>Suara</em>, Dukung <em>Jagoanmu</em>
             </h1>
             <p class="enter-rise mx-auto mt-5 max-w-[640px] text-base leading-relaxed text-white sm:text-lg">
                 Kuota yang memang kamu beli kini ikut jadi suara. Satu transaksi, minimal 2 suara, dan kamu bisa lihat jagoanmu naik secara live.
@@ -268,7 +268,7 @@
             <div @class(['scroll-drift', 'mt-3 opacity-40' => $rev])>
                 <div @class(['band-track', 'is-rev' => $rev])>
                     @for ($k = 0; $k < 2; $k++)
-                        <span>Beli by.U</span><span class="dot"></span><span>Dapat <em>suara</em></span><span class="dot"></span><span>Dukung jagoanmu</span><span class="dot"></span><span>Pantau live</span><span class="dot"></span>
+                        <span>Beli kuota</span><span class="dot"></span><span>Dapat <em>suara</em></span><span class="dot"></span><span>Dukung jagoanmu</span><span class="dot"></span><span>Pantau live</span><span class="dot"></span>
                     @endfor
                 </div>
             </div>
@@ -297,7 +297,7 @@
     <section id="cara-kerja" class="container-page scroll-mt-24 py-20 sm:py-[120px]">
         <x-section-heading eyebrow="Cara Kerja" :center="true" data-reveal>
             Tiga langkah ke <em>suara pertamamu</em>
-            <x-slot:lead>Tidak perlu daftar panjang. Cukup nomor by.U.</x-slot:lead>
+            <x-slot:lead>Tidak perlu daftar panjang. Cukup nomor HP-mu.</x-slot:lead>
         </x-section-heading>
         <ol class="mt-12 grid gap-5 md:grid-cols-3">
             @foreach ([
@@ -392,7 +392,7 @@
             <img src="{{ asset('img/illus/star.webp') }}" alt="" width="110" height="110" loading="lazy" class="spin-slow absolute top-10 left-20 hidden w-[77px] lg:block" aria-hidden="true">
             <img src="{{ asset('img/illus/ballot-box.webp') }}" alt="" width="238" height="233" loading="lazy" class="float absolute right-[-16px] bottom-[-8px] hidden w-[216px] lg:block" aria-hidden="true">
             <h2 class="h-section relative mx-auto max-w-[520px] sm:text-[3.25rem]">Jagoanmu butuh <em>suaramu</em> hari ini.</h2>
-            <p class="relative mt-5 text-lg text-white">Nomor by.U baru? Ada 2 suara gratis untuk mulai.</p>
+            <p class="relative mt-5 text-lg text-white">Pengguna baru? Ada 2 suara gratis untuk mulai.</p>
             <div class="relative mt-5 flex flex-col justify-center gap-3 sm:flex-row">
                 <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg">Mulai Vote <x-icon name="arrow-up-right" size="18" /></a>
                 <a href="#cara-kerja" class="btn btn-lg border border-white bg-white text-navy hover:bg-cloud">Lihat Cara Kerja</a>

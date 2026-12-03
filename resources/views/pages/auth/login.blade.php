@@ -1,12 +1,12 @@
 <x-layouts.app title="Masuk" :bare="true" body-class="bg-white">
     <x-auth-shell>
         <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-2 hover:text-navy"><x-icon name="arrow-left" size="16" />Kembali ke beranda</a>
-        <h1 class="mt-3 text-[2.5rem] leading-[1.1] font-semibold tracking-[-0.02em]">Masuk pakai <em>nomor by.U</em></h1>
+        <h1 class="mt-3 text-[2.5rem] leading-[1.1] font-semibold tracking-[-0.02em]">Masuk pakai <em>nomor HP</em></h1>
         <p class="mt-3 text-ink-2">Tanpa kata sandi. Cukup kode OTP lewat SMS.</p>
 
         <form method="POST" action="{{ route('login.send') }}" class="mt-7" novalidate>
             @csrf
-            <label for="msisdn" class="label">Nomor by.U</label>
+            <label for="msisdn" class="label">Nomor HP</label>
             <div @class(['flex min-h-[52px] items-center rounded-control border bg-white focus-within:border-blue focus-within:ring-3 focus-within:ring-blue/20', 'border-danger' => $errors->has('msisdn'), 'border-line' => ! $errors->has('msisdn')])>
                 <span class="flex items-center gap-1.5 border-r border-line px-3.5 text-sm font-semibold"><span aria-hidden="true">🇮🇩</span>+62</span>
                 <input id="msisdn" name="msisdn" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="812 3456 7890"
@@ -18,7 +18,7 @@
             <button class="btn btn-dark btn-lg mt-6 w-full">Kirim kode OTP <x-icon name="arrow-up-right" size="18" /></button>
         </form>
 
-        <div class="my-6 flex items-center gap-3 text-xs text-ink-3"><span class="h-px flex-1 bg-line"></span>belum punya nomor by.U?<span class="h-px flex-1 bg-line"></span></div>
+        <div class="my-6 flex items-center gap-3 text-xs text-ink-3"><span class="h-px flex-1 bg-line"></span>belum punya nomor?<span class="h-px flex-1 bg-line"></span></div>
         <a href="{{ route('shop', ['tab' => 'kartu']) }}" class="btn btn-outline btn-lg w-full">Beli kartu perdana · +2 suara</a>
 
         <div class="mt-6 rounded-card bg-cloud p-4 text-sm">

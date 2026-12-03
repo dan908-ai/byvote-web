@@ -9,7 +9,7 @@ class Product extends Model
 {
     public const TYPES = [
         'kartu' => 'Kartu Perdana',
-        'paket' => 'Paket by.U',
+        'paket' => 'Paket Data',
         'ballot' => 'Ballot',
     ];
 

@@ -1,4 +1,4 @@
-<x-layouts.app title="Dapatkan Suara" description="Beli kartu perdana, paket by.U, atau ballot. Setiap pembelian memberi minimal 2 suara.">
+<x-layouts.app title="Dapatkan Suara" description="Beli kartu perdana, paket data, atau ballot. Setiap pembelian memberi minimal 2 suara.">
     {{-- Header (Figma D07) --}}
     <section class="container-page pt-12 sm:pt-16">
         <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -14,7 +14,7 @@
                 </a>
             @else
                 <a href="{{ route('login') }}" class="lift w-full rounded-card bg-yellow p-5 sm:w-[260px]">
-                    <p class="text-xs font-medium">Nomor by.U baru?</p>
+                    <p class="text-xs font-medium">Pengguna baru?</p>
                     <p class="mt-1 text-2xl font-bold">+2 suara sambutan</p>
                     <p class="mt-1 text-xs">Masuk dulu untuk klaim.</p>
                 </a>
@@ -22,7 +22,7 @@
         </div>
 
         <nav class="mt-8 inline-flex flex-wrap gap-1 rounded-control border border-line bg-white p-1" aria-label="Jenis produk">
-            @foreach ([['kartu', 'Kartu Perdana', '+2'], ['paket', 'Paket by.U', '2–10'], ['ballot', 'Ballot', '2–100']] as [$key, $label, $hint])
+            @foreach ([['kartu', 'Kartu Perdana', '+2'], ['paket', 'Paket Data', '2–10'], ['ballot', 'Ballot', '2–100']] as [$key, $label, $hint])
                 <a href="#{{ $key }}" @class(['tab gap-2', 'bg-navy !text-white' => $key === ($focus ?? 'paket')])>{{ $label }}
                     <span @class(['rounded-[4px] px-1.5 py-0.5 text-[11px]', 'bg-blue-deep text-white' => $key === ($focus ?? 'paket'), 'text-ink-3' => $key !== ($focus ?? 'paket')])>{{ $hint }}</span>
                 </a>
@@ -33,7 +33,7 @@
     {{-- Paket --}}
     <section id="paket" class="container-page scroll-mt-24 py-16 sm:py-20">
         <div data-reveal>
-            <h2 class="h-section">Paket <em>by.U</em></h2>
+            <h2 class="h-section">Paket <em>data</em></h2>
             <p class="mt-2 text-ink-2">Kuotanya kepakai, suaranya bonus. Makin besar paket, makin banyak suara.</p>
         </div>
         <div class="mt-10 grid items-center gap-5 md:grid-cols-3">
@@ -116,7 +116,7 @@
                 <table class="w-full min-w-[520px] text-sm">
                     <thead><tr class="bg-cloud text-left text-xs text-ink-3"><th class="rounded-l-control px-4 py-3 font-medium">Produk</th><th class="px-4 py-3 font-medium">Contoh harga</th><th class="rounded-r-control px-4 py-3 text-right font-medium">Suara didapat</th></tr></thead>
                     <tbody class="divide-y divide-line">
-                        @foreach ([['Kartu perdana by.U', 'Rp 15.000', '2'], ['Paket ≤ Rp 30.000', 'Rp 25.000', '2'], ['Paket Rp 30.001 – 75.000', 'Rp 50.000', '5'], ['Paket > Rp 75.000', 'Rp 100.000', '10'], ['Ballot Starter / Fan / Super Fan / Ultimate', 'Rp 2.000 – 75.000', '2 / 10 / 50 / 100']] as [$a, $b, $c])
+                        @foreach ([['Kartu perdana', 'Rp 15.000', '2'], ['Paket ≤ Rp 30.000', 'Rp 25.000', '2'], ['Paket Rp 30.001 – 75.000', 'Rp 50.000', '5'], ['Paket > Rp 75.000', 'Rp 100.000', '10'], ['Ballot Starter / Fan / Super Fan / Ultimate', 'Rp 2.000 – 75.000', '2 / 10 / 50 / 100']] as [$a, $b, $c])
                             <tr><td class="px-4 py-3.5">{{ $a }}</td><td class="px-4 py-3.5 text-ink-2 tabular-nums">{{ $b }}</td><td class="px-4 py-3.5 text-right font-semibold text-blue-deep tabular-nums">{{ $c }}</td></tr>
                         @endforeach
                     </tbody>

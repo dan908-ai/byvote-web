@@ -11,7 +11,7 @@ class ProductSeeder extends Seeder
     public function run(): void
     {
         $products = [
-            ['kartu', 'kartu-perdana', 'Kartu Perdana by.U', 15000, 2, '3 GB', 30, ['Pilih nomor cantikmu', 'Langsung aktif dengan 3 GB'], false, 1],
+            ['kartu', 'kartu-perdana', 'Kartu Perdana', 15000, 2, '3 GB', 30, ['Pilih nomor cantikmu', 'Langsung aktif dengan 3 GB'], false, 1],
             ['kartu', 'kartu-perdana-plus', 'Kartu Perdana + Kuota 20GB', 45000, 2, '20 GB', 30, ['Nomor baru + 20 GB', 'Cukup untuk sebulan streaming'], true, 2],
             ['paket', 'paket-10gb', 'Paket Kuota 10GB', 25000, 2, '10 GB', 30, ['10 GB untuk semua aplikasi', 'Pas untuk dukungan harian'], false, 1],
             ['paket', 'paket-60gb', 'Paket Kuota 60GB', 100000, 10, '60 GB', 30, ['60 GB + bonus 10 GB malam', 'Badge "Pendukung Setia" di feed'], true, 2],

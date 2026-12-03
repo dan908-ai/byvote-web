@@ -3,7 +3,7 @@
         <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
                 <img src="{{ asset('img/byvote-logo-on-blue.svg') }}" alt="by.vote" width="120" height="60" loading="lazy" class="h-14 w-auto">
-                <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/80">Konsep fitur voting berbasis pembelian produk by.U. Dibuat untuk tugas tim Inlife, bukan produk resmi Telkomsel.</p>
+                <p class="mt-4 max-w-xs text-sm leading-relaxed text-white/80">Setiap pembelian kuota jadi suara untuk jagoanmu. Prototipe konsep, bukan layanan resmi.</p>
             </div>
             @foreach ([
                 'Produk' => [['events.index', 'Event Voting'], ['shop', 'Dapatkan Suara'], ['wallet', 'Dompet Suara']],
@@ -21,7 +21,7 @@
             @endforeach
         </div>
         <div class="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/70 sm:flex-row sm:justify-between">
-            <p>© {{ date('Y') }} Inlife · Konsep Sistem Informasi</p>
+            <p>© {{ date('Y') }} by.vote</p>
             <p>Harga dan kuota adalah contoh untuk prototipe.</p>
         </div>
     </div>
