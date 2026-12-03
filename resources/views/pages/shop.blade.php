@@ -4,8 +4,8 @@
         <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div class="max-w-[640px]">
                 <p class="eyebrow">Dapatkan Suara</p>
-                <h1 class="h-section mt-4">Beli yang kamu <em>butuh</em>, dapat <em>suara</em></h1>
-                <p class="lead mt-4">Kartu perdana, paket kuota, atau ballot. Setiap transaksi sukses memberi minimal 2 suara yang langsung masuk Dompet Suara.</p>
+                <h1 class="h-section mt-4">Belanja seperti biasa, dapat <em>suara</em></h1>
+                <p class="lead mt-4">Pilih yang kamu butuh. Setiap transaksi memberi minimal 2 suara, langsung masuk dompet.</p>
             </div>
             @if (! is_null($balance))
                 <a href="{{ route('wallet') }}" class="lift w-full rounded-card bg-yellow p-5 sm:w-[260px]">
@@ -34,7 +34,7 @@
     <section id="paket" class="container-page scroll-mt-24 py-16 sm:py-20">
         <div data-reveal>
             <h2 class="h-section">Paket <em>by.U</em></h2>
-            <p class="mt-2 text-ink-2">Kuota tetap kepakai, suara ikut bertambah. Makin besar paket, makin banyak suara.</p>
+            <p class="mt-2 text-ink-2">Kuotanya kepakai, suaranya bonus. Makin besar paket, makin banyak suara.</p>
         </div>
         <div class="mt-10 grid items-center gap-5 md:grid-cols-3">
             @foreach ($paket as $p)
@@ -49,7 +49,7 @@
             <div data-reveal>
                 <p class="eyebrow !text-[#7fd0f5]">Ballot</p>
                 <h2 class="h-section mt-4">Cuma mau <em>vote</em>? Ambil ballot.</h2>
-                <p class="mt-3 text-white/80">Tanpa produk, langsung jadi suara. Cocok buat dukungan cepat di menit terakhir.</p>
+                <p class="mt-3 text-white/80">Tanpa kuota, langsung jadi suara. Makin banyak, makin hemat.</p>
             </div>
             @php $base = optional($ballots->first())->price / max(1, optional($ballots->first())->vote_reward); @endphp
             <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -79,7 +79,7 @@
             <div data-reveal="right">
                 <p class="eyebrow">Kartu Perdana</p>
                 <h2 class="h-section mt-4">Nomor baru, <em>suara</em> pertama</h2>
-                <p class="mt-3 max-w-md text-ink-2">Pilih nomor by.U favoritmu. Setelah aktif, akunmu langsung dapat 2 suara sambutan.</p>
+                <p class="mt-3 max-w-md text-ink-2">Pilih nomor favoritmu dan langsung dapat 2 suara sambutan.</p>
                 <fieldset class="mt-6">
                     <legend class="label">Pilih nomor <span class="font-normal text-ink-3">(contoh)</span></legend>
                     <div class="flex flex-wrap gap-2">

@@ -2,7 +2,7 @@
     <section class="container-page pt-12 sm:pt-16">
         <p class="eyebrow">Event voting</p>
         <h1 class="h-section mt-3">Pilih <em>arena</em> favoritmu</h1>
-        <p class="lead mt-3 max-w-2xl">Semua event yang memakai suara dari pembelian by.U. Masuk arena untuk melihat kandidat dan klasemen live.</p>
+        <p class="lead mt-3 max-w-2xl">Pilih arena, kenali kandidatnya, lalu kirim dukunganmu sebelum voting ditutup.</p>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <nav class="tabs self-start overflow-x-auto" aria-label="Filter status">

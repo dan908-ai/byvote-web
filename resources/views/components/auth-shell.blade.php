@@ -12,7 +12,7 @@
                 @endforeach
             </div>
             <h2 class="enter mt-12 text-[3.25rem] leading-[1.1] font-medium tracking-[-0.02em]" style="--i:3">Satu nomor, <em>banyak</em> dukungan</h2>
-            <p class="enter mt-5 max-w-md text-lg leading-relaxed text-white" style="--i:4">Masuk dengan nomor by.U untuk mengumpulkan suara dari setiap pembelian dan mendukung jagoanmu.</p>
+            <p class="enter mt-5 max-w-md text-lg leading-relaxed text-white" style="--i:4">Masuk sekali, lalu setiap pembelianmu otomatis jadi suara untuk jagoanmu.</p>
         </div>
     </aside>
 

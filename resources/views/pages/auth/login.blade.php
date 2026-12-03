@@ -2,7 +2,7 @@
     <x-auth-shell>
         <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-2 hover:text-navy"><x-icon name="arrow-left" size="16" />Kembali ke beranda</a>
         <h1 class="mt-3 text-[2.5rem] leading-[1.1] font-semibold tracking-[-0.02em]">Masuk pakai <em>nomor by.U</em></h1>
-        <p class="mt-3 text-ink-2">Kami kirim kode OTP lewat SMS. Satu nomor by.U untuk satu akun.</p>
+        <p class="mt-3 text-ink-2">Tanpa kata sandi. Cukup kode OTP lewat SMS.</p>
 
         <form method="POST" action="{{ route('login.send') }}" class="mt-7" novalidate>
             @csrf

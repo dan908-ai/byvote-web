@@ -20,7 +20,6 @@ class HomeController extends Controller
             ->take(3)
             ->get();
 
-        $featured = Product::active()->where('type', 'paket')->orderBy('sort')->take(3)->get();
         $ballots = Product::active()->where('type', 'ballot')->orderBy('price')->get();
 
         // Sorot event buka dengan suara terbanyak, kategori pertamanya.
@@ -38,6 +37,6 @@ class HomeController extends Controller
             'supporters' => User::whereHas('votes')->count(),
         ];
 
-        return view('pages.home', compact('events', 'featured', 'ballots', 'spotlight', 'spotCategory', 'leaders', 'feed', 'stats'));
+        return view('pages.home', compact('events', 'ballots', 'spotlight', 'spotCategory', 'leaders', 'feed', 'stats'));
     }
 }
