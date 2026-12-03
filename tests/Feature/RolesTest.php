@@ -34,11 +34,12 @@ class RolesTest extends TestCase
 
     public function test_csv_export_neutralises_formula_injection(): void
     {
-        $admin = User::factory()->admin()->create();
+        $panitia = User::factory()->panitia()->create();
         $event = $this->makeEvent();
+        $event->update(['owner_id' => $panitia->id]);
         Candidate::first()->update(['name' => '=HYPERLINK("http://evil")']);
 
-        $csv = $this->actingAs($admin)->get("/panitia/event/{$event->slug}/export")->streamedContent();
+        $csv = $this->actingAs($panitia)->get("/panitia/event/{$event->slug}/export")->streamedContent();
         $this->assertStringContainsString("'=HYPERLINK", $csv);
     }
 
@@ -74,6 +75,22 @@ class RolesTest extends TestCase
         $this->assertSame(4, $p->fresh()->vote_reward);
         $this->assertFalse($p->fresh()->is_active);
         $this->assertDatabaseHas('audit_logs', ['action' => 'conversion.update']);
+    }
+
+    public function test_roles_stay_in_their_own_area(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $panitia = User::factory()->panitia()->create();
+
+        foreach (['/', '/toko', '/dompet', '/event', '/panitia'] as $url) {
+            $this->actingAs($admin)->get($url)->assertRedirect(route('admin.index'));
+        }
+        foreach (['/', '/toko', '/dompet', '/admin'] as $url) {
+            $this->actingAs($panitia)->get($url)->assertRedirect(route('panitia.index'));
+        }
+        \App\Models\Product::create(['type' => 'ballot', 'slug' => 'ballot-fan', 'name' => 'Ballot Fan', 'price' => 9000, 'vote_reward' => 10]);
+        $this->actingAs($panitia)->post('/checkout/ballot-fan')->assertForbidden();
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertDontSee('Dompet Suara');
     }
 
     public function test_panitia_cannot_moderate(): void

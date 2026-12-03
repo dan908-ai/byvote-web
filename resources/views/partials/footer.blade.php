@@ -8,7 +8,7 @@
             @foreach ([
                 'Produk' => [['events.index', 'Event Voting'], ['shop', 'Dapatkan Suara'], ['wallet', 'Dompet Suara']],
                 'Bantuan' => [['help', 'Cara vote'], ['help', 'Syarat & ketentuan', 'syarat'], ['help', 'Kebijakan privasi', 'privasi']],
-                'Untuk Panitia' => [['panitia.index', 'Dashboard panitia'], ['admin.index', 'Admin']],
+                'Untuk Panitia' => [['login', 'Masuk sebagai panitia']],
             ] as $heading => $items)
                 <div>
                     <h2 class="text-sm font-semibold">{{ $heading }}</h2>

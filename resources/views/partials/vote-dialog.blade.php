@@ -51,8 +51,8 @@
         </div>
         <p class="mt-2 text-sm leading-relaxed text-ink-2">Ambil paket data atau ballot buat lanjut dukung. Setelah bayar, kamu langsung kembali ke kandidat ini.</p>
         <div class="mt-5 grid gap-3">
-            <a href="{{ route('checkout.create', 'ballot-fan') }}" class="btn btn-primary btn-lg w-full" data-return-link>Beli Ballot Fan · 10 suara · Rp 9.000</a>
-            <a href="{{ route('checkout.create', 'paket-25gb') }}" class="btn btn-outline btn-lg w-full" data-return-link>Paket 25GB · 5 suara · Rp 50.000</a>
+            <a href="{{ route('checkout.create', 'ballot-fan') }}" class="btn btn-primary btn-lg w-full" data-return-link>Ballot Fan, 10 suara (Rp 9.000)</a>
+            <a href="{{ route('checkout.create', 'paket-25gb') }}" class="btn btn-outline btn-lg w-full" data-return-link>Paket 25GB, 5 suara (Rp 50.000)</a>
         </div>
     </div>
 </dialog>

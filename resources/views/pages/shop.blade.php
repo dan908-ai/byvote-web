@@ -110,7 +110,7 @@
         <div class="card overflow-hidden p-6 sm:p-8" data-reveal>
             <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                 <h2 class="text-2xl font-semibold">Cara hitung suara</h2>
-                <p class="text-xs text-ink-3">Suara masuk setelah pembayaran berhasil · berlaku 90 hari</p>
+                <p class="text-xs text-ink-3">Suara masuk setelah bayar, berlaku 90 hari</p>
             </div>
             <div class="mt-6 overflow-x-auto">
                 <table class="w-full min-w-[520px] text-sm">

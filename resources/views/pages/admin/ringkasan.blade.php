@@ -67,7 +67,7 @@
                     @foreach ($topEvents as $e)
                         <li class="flex items-center gap-3 text-sm">
                             <span class="w-5 font-semibold text-ink-3 tabular-nums">{{ $loop->iteration }}</span>
-                            <a href="{{ route('events.show', $e) }}" class="min-w-0 flex-1 truncate font-medium hover:text-blue-deep">{{ $e->name }}</a>
+                            <span class="min-w-0 flex-1 truncate font-medium">{{ $e->name }}</span>
                             <span class="font-semibold tabular-nums">{{ angka((int) $e->votes) }}</span>
                         </li>
                     @endforeach

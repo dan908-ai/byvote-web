@@ -19,12 +19,16 @@
         </form>
 
         <div class="my-6 flex items-center gap-3 text-xs text-ink-3"><span class="h-px flex-1 bg-line"></span>belum punya nomor?<span class="h-px flex-1 bg-line"></span></div>
-        <a href="{{ route('shop', ['tab' => 'kartu']) }}" class="btn btn-outline btn-lg w-full">Beli kartu perdana · +2 suara</a>
+        <a href="{{ route('shop', ['tab' => 'kartu']) }}" class="btn btn-outline btn-lg w-full">Beli kartu perdana, dapat 2 suara</a>
 
-        <div class="mt-6 rounded-card bg-cloud p-4 text-sm">
-            <p class="font-semibold">Akun demo</p>
-            <p class="mt-1 text-ink-2">Pengguna <span class="font-semibold tabular-nums">0812 3456 0001</span> · Panitia <span class="font-semibold tabular-nums">0811 0000 0002</span> · Admin <span class="font-semibold tabular-nums">0811 0000 0001</span>. Kode OTP tampil di layar berikutnya.</p>
-        </div>
+        <details class="mt-6 rounded-control bg-cloud px-3.5 py-2.5 text-xs text-ink-2">
+            <summary class="cursor-pointer font-semibold text-navy">Akun demo</summary>
+            <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 tabular-nums">
+                <dt>Pelanggan</dt><dd class="font-semibold">0812 3456 0001</dd>
+                <dt>Panitia</dt><dd class="font-semibold">0811 0000 0002</dd>
+                <dt>Admin</dt><dd class="font-semibold">0811 0000 0001</dd>
+            </dl>
+        </details>
         <p class="mt-6 text-xs leading-relaxed text-ink-3">Dengan masuk, kamu setuju dengan <a href="{{ route('help') }}#syarat" class="underline">Syarat &amp; Ketentuan</a> dan <a href="{{ route('help') }}#privasi" class="underline">Kebijakan Privasi</a> by.vote.</p>
     </x-auth-shell>
 </x-layouts.app>

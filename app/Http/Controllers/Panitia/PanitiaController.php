@@ -16,13 +16,13 @@ class PanitiaController extends Controller
         $user = $request->user();
 
         $events = Event::query()
-            ->when(! $user->isAdmin(), fn ($q) => $q->where('owner_id', $user->id))
+            ->where('owner_id', $user->id)
             ->withCount(['categories', 'candidates'])
             ->withSum('candidates as votes_total', 'votes_count')
             ->orderByDesc('start_at')
             ->get();
 
-        $event = $events->firstWhere('slug', $request->query('event')) ?? $events->first();
+        $event = $events->firstWhere('slug', $request->query('event')) ?? $events->sortByDesc('votes_total')->first();
 
         $hourly = collect();
         $standings = collect();
@@ -53,7 +53,7 @@ class PanitiaController extends Controller
     public function export(Request $request, Event $event): StreamedResponse
     {
         $user = $request->user();
-        abort_unless($user->isAdmin() || $event->owner_id === $user->id, 403);
+        abort_unless($event->owner_id === $user->id, 403);
 
         $rows = Candidate::with('category')
             ->whereHas('category', fn ($q) => $q->where('event_id', $event->id))

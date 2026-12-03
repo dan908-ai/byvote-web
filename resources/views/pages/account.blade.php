@@ -9,8 +9,6 @@
                 </div>
             </div>
             <div class="flex flex-wrap gap-2">
-                @if ($user->isPanitia())<a href="{{ route('panitia.index') }}" class="btn btn-outline">Dashboard panitia</a>@endif
-                @if ($user->isAdmin())<a href="{{ route('admin.index') }}" class="btn btn-outline">Admin</a>@endif
                 <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-ghost"><x-icon name="logout" size="16" />Keluar</button></form>
             </div>
         </div>

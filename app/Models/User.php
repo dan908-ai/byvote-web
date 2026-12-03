@@ -73,7 +73,22 @@ class User extends Authenticatable
 
     public function isPanitia(): bool
     {
-        return in_array($this->role, [self::ROLE_PANITIA, self::ROLE_ADMIN], true);
+        return $this->role === self::ROLE_PANITIA;
+    }
+
+    /** Admin dan panitia punya area sendiri dan tidak memakai halaman pelanggan. */
+    public function isStaff(): bool
+    {
+        return $this->isAdmin() || $this->isPanitia();
+    }
+
+    public function homeRoute(): string
+    {
+        return match ($this->role) {
+            self::ROLE_ADMIN => route('admin.index'),
+            self::ROLE_PANITIA => route('panitia.index'),
+            default => route('wallet'),
+        };
     }
 
     /** Nama yang aman ditampilkan publik. */

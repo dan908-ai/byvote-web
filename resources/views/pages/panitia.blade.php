@@ -1,24 +1,16 @@
-<x-layouts.app title="Dashboard Panitia">
-    <section class="container-page pt-12">
-        <p class="eyebrow">Dashboard panitia</p>
-        <h1 class="h-section mt-3">Pantau event <em>kamu</em></h1>
-
+<x-layouts.app title="Dashboard Panitia" :bare="true">
+    @php
+        $nav = $events->map(fn ($e) => [route('panitia.index', ['event' => $e->slug]), $e->name, 'calendar', $event?->is($e), 0])->all();
+    @endphp
+    <x-admin-shell role="panitia" eyebrow="Panitia" :nav="$nav" title="Pantau event <em>kamu</em>">
         @if ($events->isEmpty())
-            <div class="card mt-8 p-8 text-center text-ink-2">Belum ada event yang kamu kelola.</div>
+            <div class="card p-8 text-center text-ink-2">Belum ada event yang kamu kelola.</div>
         @else
-            <nav class="mt-8 flex gap-3 overflow-x-auto pb-1" aria-label="Pilih event">
-                @foreach ($events as $e)
-                    <a href="{{ route('panitia.index', ['event' => $e->slug]) }}" @if($event->is($e)) aria-current="page" @endif
-                       @class(['shrink-0 rounded-card border px-4 py-3', 'border-navy bg-navy text-white' => $event->is($e), 'border-line bg-white' => ! $event->is($e)])>
-                        <span class="block text-sm font-semibold">{{ $e->name }}</span>
-                        <span @class(['block text-xs', 'text-white/75' => $event->is($e), 'text-ink-3' => ! $event->is($e)])>{{ $e->statusLabel() }} · {{ angka($e->votes_total ?? 0) }} suara</span>
-                    </a>
-                @endforeach
-            </nav>
 
-            <div class="mt-6 grid gap-4 sm:grid-cols-4">
+            <h2 class="text-xl font-semibold">{{ $event->name }}</h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-4">
                 @foreach ([['Total suara', angka($event->votes_total ?? 0)], ['Kategori', $event->categories_count], ['Kandidat', $event->candidates_count], ['Status', $event->statusLabel()]] as [$l, $v])
-                    <div class="card p-5"><p class="text-sm text-ink-3">{{ $l }}</p><p class="mt-1 text-2xl font-bold tabular-nums">{{ $v }}</p></div>
+                    <div class="card p-5" data-reveal><p class="text-sm text-ink-3">{{ $l }}</p><p class="mt-1 text-2xl font-bold tabular-nums">{{ $v }}</p></div>
                 @endforeach
             </div>
 
@@ -31,7 +23,7 @@
                     <div class="mt-6 flex h-48 items-end gap-1" role="img" aria-label="Grafik batang suara per jam, tertinggi {{ $maxH }} suara">
                         @foreach ($hourly as $h)
                             <div class="group relative flex flex-1 flex-col items-center justify-end">
-                                <span class="w-full rounded-t-[4px] bg-blue transition-colors group-hover:bg-blue-deep" style="height: {{ max(2, $h['value'] / $maxH * 176) }}px" title="{{ $h['label'] }}:00 · {{ $h['value'] }} suara"></span>
+                                <span class="w-full rounded-t-[4px] bg-blue transition-colors group-hover:bg-blue-deep" style="height: {{ max(2, $h['value'] / $maxH * 176) }}px" title="{{ $h['label'] }}:00, {{ $h['value'] }} suara"></span>
                             </div>
                         @endforeach
                     </div>
@@ -53,5 +45,5 @@
                 </section>
             </div>
         @endif
-    </section>
+    </x-admin-shell>
 </x-layouts.app>

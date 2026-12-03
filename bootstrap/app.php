@@ -19,7 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
         $middleware->alias(['role' => EnsureRole::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
-        $middleware->redirectUsersTo(fn () => route('wallet'));
+        $middleware->redirectUsersTo(fn () => auth()->user()?->homeRoute() ?? route('wallet'));
+        $middleware->appendToGroup('web', \App\Http\Middleware\KeepStaffInArea::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

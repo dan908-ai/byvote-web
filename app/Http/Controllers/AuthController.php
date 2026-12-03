@@ -97,6 +97,12 @@ class AuthController extends Controller
             $request->session()->flash('toast', 'Selamat datang! 2 suara sambutan sudah masuk ke Dompet Suara.');
         }
 
+        if ($user->isStaff()) {
+            $request->session()->forget('url.intended');
+
+            return redirect($user->homeRoute());
+        }
+
         return redirect()->intended(route('wallet'));
     }
 

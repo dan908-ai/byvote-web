@@ -54,7 +54,7 @@
         <div class="container-page relative text-center text-white">
             <p class="enter inline-flex items-center gap-2 rounded-control bg-white px-3 py-1.5 text-xs font-semibold text-navy shadow-sm sm:text-[13px]" style="--i:0">
                 <span class="spin-slow grid size-6 place-items-center rounded-full bg-yellow"><x-icon name="sparkle" size="13" /></span>
-                Musim Vote 2026 · 2 suara gratis untuk nomor baru
+                2 suara gratis untuk pengguna baru
             </p>
             <h1 class="h-display enter-rise mx-auto mt-6 max-w-[760px] [text-shadow:0_2px_24px_rgb(0_80_140/0.22)]">
                 Beli Kuota, Dapat <em>Suara</em>, Dukung <em>Jagoanmu</em>
@@ -249,7 +249,7 @@
                         @endforeach
                     </ol>
                     <div class="mt-4 flex items-center justify-between text-xs">
-                        <span class="text-ink-3">Diperbarui live · {{ $leaders->count() }} teratas</span>
+                        <span class="text-ink-3">Diperbarui live</span>
                         @if ($spotlight)<a href="{{ route('events.show', $spotlight) }}" class="inline-flex items-center gap-1 font-semibold">Lihat semua <x-icon name="arrow-up-right" size="12" /></a>@endif
                     </div>
                 </div>
@@ -354,9 +354,9 @@
         </div>
         <div class="-mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0" data-carousel-track>
             @foreach ([
-                ['p09', '“Beli kuota sekalian dukung paskibra sekolahku. Lihat timku naik ke peringkat 1 itu seru banget!”', 'Raka Pratama', 'Pelajar · pendukung Tim Garuda'],
-                ['p04', '“Beli ballot buat dukung anak saya gampang. Bayar pakai e-wallet, suaranya langsung masuk.”', 'Bu Sari', 'Orang tua · Top Supporter'],
-                ['p12', '“Rekap suara per jam dan ekspor CSV bikin laporan ke sekolah cepat dan transparan.”', 'Dimas Arya', 'Panitia · Festival Band Pelajar'],
+                ['p09', '“Beli kuota sekalian dukung paskibra sekolahku. Lihat timku naik ke peringkat 1 itu seru banget!”', 'Raka Pratama', 'Pendukung Tim Garuda'],
+                ['p04', '“Beli ballot buat dukung anak saya gampang. Bayar pakai e-wallet, suaranya langsung masuk.”', 'Bu Sari', 'Top Supporter'],
+                ['p12', '“Rekap suara per jam dan ekspor CSV bikin laporan ke sekolah cepat dan transparan.”', 'Dimas Arya', 'Panitia Festival Band'],
             ] as $i => [$photo, $quote, $name, $role])
                 <figure class="lift flex w-[88%] shrink-0 snap-start gap-5 rounded-card bg-cloud p-5 sm:w-[calc(50%-10px)]" data-reveal style="--i:{{ $i }}">
                     <div class="flex flex-1 flex-col">
