@@ -218,3 +218,8 @@ dialog.sheet::backdrop { background: rgb(10 17 40 / 0.55); }
         @keyframes scroll-drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
     }
 }
+
+/* Pop-up di tengah layar (konfirmasi keluar) */
+dialog.modal { position: fixed; inset: 0; margin: auto; width: min(92vw, 380px); height: fit-content; padding: 0; border: 0; border-radius: var(--radius-card); background: transparent; color: var(--color-navy); }
+dialog.modal::backdrop { background: rgb(10 17 40 / 0.55); }
+@media (prefers-reduced-motion: no-preference) { dialog.modal[open] { animation: pop-in .25s cubic-bezier(.2,.8,.2,1); } }

@@ -4,7 +4,7 @@
     $nav ??= collect(\App\Http\Controllers\Admin\AdminController::SECTIONS)->map(fn ($v, $key) => [
         route('admin.index', $key), $v[0], $v[1], $key === $section, ['moderasi' => $pending, 'akun' => $flaggedCount][$key] ?? 0,
     ])->values()->all();
-    [$moods, $roleName, $menuLabel] = $role === 'panitia' ? [['panitia', 'calm', 'wink'], 'Panitia event', 'PANITIA'] : [['admin', 'star', 'wink'], 'Super admin', 'ADMIN'];
+    [$moods, $roleName, $menuLabel] = $role === 'panitia' ? [['happy', 'calm', 'wow'], 'Panitia event', 'PANITIA'] : [['cool', 'star', 'wink'], 'Super admin', 'ADMIN'];
     // Maskot profil tanpa tulisan, variasinya mengikuti akun.
     $mascot = $moods[(auth()->id() ?? 0) % count($moods)];
 @endphp

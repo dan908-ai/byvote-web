@@ -41,9 +41,9 @@
 @auth @include('partials.vote-dialog') @endauth
 
 @auth
-    <dialog id="logout-dialog" class="sheet" aria-labelledby="logout-title">
-        <div class="w-[min(92vw,380px)] rounded-card bg-white p-6 text-center">
-            <img src="{{ asset('img/mascot/sad.svg') }}" alt="" width="88" height="88" class="mx-auto size-[88px]">
+    <dialog id="logout-dialog" class="modal" aria-labelledby="logout-title">
+        <div class="rounded-card bg-white p-6 text-center">
+            <img src="{{ asset('img/mascot/sad.svg') }}" alt="" width="88" height="88" class="mx-auto size-[88px] rounded-control">
             <h2 id="logout-title" class="mt-4 text-xl font-semibold">Yakin ingin keluar?</h2>
             <p class="mt-1 text-sm text-ink-2">Suaramu tetap aman di akun. Kamu bisa masuk lagi kapan saja.</p>
             <div class="mt-6 grid grid-cols-2 gap-2">
