@@ -33,7 +33,7 @@
             </ul>
         </nav>
         <div class="m-6 hidden items-center gap-3 rounded-card bg-navy-700 p-3.5 lg:flex">
-            <img src="{{ asset("img/mascot/$mascot.svg") }}" alt="" width="40" height="40" class="size-10 shrink-0 rounded-control">
+            <img src="{{ asset("img/mascot/$mascot.svg").'?v=2' }}" alt="" width="40" height="40" class="size-10 shrink-0 rounded-control">
             <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold">{{ auth()->user()->name }}</span><span class="text-xs text-white/70">{{ $roleName }}</span></span>
             <form method="POST" action="{{ route('logout') }}" data-logout>@csrf
                 <button class="grid size-9 place-items-center rounded-control text-white/70 hover:bg-white/10 hover:text-white" aria-label="Keluar"><x-icon name="logout" size="16" /></button>
