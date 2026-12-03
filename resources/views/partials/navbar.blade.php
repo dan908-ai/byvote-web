@@ -11,7 +11,7 @@
         array_splice($links, 3, 0, [['wallet', 'Dompet Suara', 'wallet']]);
     }
 @endphp
-<header @class(['z-30 pt-4 sm:pt-6', 'relative' => ! $overlay, 'absolute inset-x-0 top-0' => $overlay])>
+<header @class(['site-nav z-30 pt-4 sm:pt-6', 'relative' => ! $overlay, 'absolute inset-x-0 top-0' => $overlay])>
     <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-0">
         <nav class="flex h-16 items-center justify-between gap-4 rounded-card border border-white/60 bg-white/95 pr-2 pl-4 shadow-[0_8px_24px_-12px_rgb(10_17_40/0.25)] backdrop-blur" aria-label="Navigasi utama">
             <a href="{{ route('home') }}" class="shrink-0" aria-label="by.vote, ke beranda">

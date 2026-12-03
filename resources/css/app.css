@@ -201,7 +201,7 @@ dialog.sheet::backdrop { background: rgb(10 17 40 / 0.55); }
 
 @media (prefers-reduced-motion: no-preference) {
     /* Judul muncul per kata: blur → tajam (tanpa opacity, aman untuk LCP) */
-    .js [data-words] .w { display: inline-block; filter: blur(10px); transform: translateY(.35em); transition: filter .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--w, 0) * 55ms); }
+    .js [data-words] .w { display: inline-block; filter: blur(6px); transform: translateY(.3em); transition: filter .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1); transition-delay: min(calc(var(--w, 0) * 40ms), 320ms); }
     .js [data-words].is-in .w { filter: none; transform: none; }
 
     .bar-grow { transform-origin: bottom; animation: bar-grow .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 40ms + 150ms); }
@@ -223,3 +223,19 @@ dialog.sheet::backdrop { background: rgb(10 17 40 / 0.55); }
 dialog.modal { position: fixed; inset: 0; margin: auto; width: min(92vw, 380px); height: fit-content; padding: 0; border: 0; border-radius: var(--radius-card); background: transparent; color: var(--color-navy); }
 dialog.modal::backdrop { background: rgb(10 17 40 / 0.55); }
 @media (prefers-reduced-motion: no-preference) { dialog.modal[open] { animation: pop-in .25s cubic-bezier(.2,.8,.2,1); } }
+
+/* Navigasi antarhalaman: navbar diam di tempat, isi halaman berganti halus */
+html { scrollbar-gutter: stable; }
+.site-nav { view-transition-name: site-nav; }
+.bottom-nav { view-transition-name: bottom-nav; }
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: 120ms ease-out both vt-out; }
+    ::view-transition-new(root) { animation: 200ms ease-out both vt-in; }
+    ::view-transition-group(site-nav), ::view-transition-group(bottom-nav) { animation-duration: 0s; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Animasi berulang berhenti saat tidak terlihat, supaya HP tetap ringan */
+.is-offscreen, .is-offscreen * { animation-play-state: paused !important; }

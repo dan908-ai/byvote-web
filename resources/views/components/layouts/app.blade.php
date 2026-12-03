@@ -17,6 +17,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script nonce="{{ Vite::cspNonce() }}">document.documentElement.classList.add('js')</script>
+    <script type="speculationrules" nonce="{{ Vite::cspNonce() }}">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/keluar","/masuk/*","/checkout/*"]}}]},"eagerness":"moderate"}]}</script>
     {{ $preload }}
     @foreach (['node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2', 'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2'] as $font)
         <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset($font) }}" crossorigin>

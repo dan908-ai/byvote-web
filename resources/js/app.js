@@ -333,3 +333,9 @@ document.addEventListener('submit', (e) => {
 });
 $('[data-confirm-no]')?.addEventListener('click', () => confirmDialog.close());
 confirmDialog?.addEventListener('click', (e) => { if (e.target === confirmDialog) confirmDialog.close(); });
+
+/* Hemat CPU: animasi berulang hanya jalan saat bagiannya terlihat di layar */
+if ('IntersectionObserver' in window) {
+    const offscreen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting)), { rootMargin: '100px' });
+    $$('.float, .drift, .spin-slow, .band, .ticker-track').forEach((el) => offscreen.observe(el));
+}

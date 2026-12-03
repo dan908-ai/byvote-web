@@ -8,7 +8,7 @@
         ? [['wallet', 'Dompet', 'wallet', 'illus/ballot-box.webp'], ['account', 'Akun', 'account', 'mascot/happy.svg?v=2']]
         : [['login', 'Masuk', 'login*', 'mascot/wink.svg?v=2']]);
 @endphp
-<nav class="fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] lg:hidden" aria-label="Navigasi bawah">
+<nav class="bottom-nav fixed inset-x-0 bottom-0 z-40 px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] lg:hidden" aria-label="Navigasi bawah">
     <ul class="mx-auto flex max-w-md items-center justify-between gap-1 rounded-full bg-navy p-2 shadow-[0_12px_32px_-8px_rgb(10_17_40/0.55)]">
         @foreach ($items as [$route, $label, $pattern, $icon])
             @php $active = request()->routeIs($pattern); @endphp
