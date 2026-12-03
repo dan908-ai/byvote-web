@@ -1,6 +1,6 @@
-@props(['candidate', 'sizes' => '(min-width: 1024px) 260px, 50vw', 'eager' => false])
+@props(['candidate', 'eager' => false, 'thumb' => false])
 @if ($candidate->photo)
-    <img src="{{ $candidate->photoUrl() }}" alt="Foto {{ $candidate->name }}" width="306" height="450"
+    <img src="{{ $thumb ? asset('img/people/thumb/'.$candidate->photo) : $candidate->photoUrl() }}" alt="Foto {{ $candidate->name }}" width="{{ $thumb ? 96 : 306 }}" height="{{ $thumb ? 96 : 450 }}"
          loading="{{ $eager ? 'eager' : 'lazy' }}" decoding="async" @if($eager) fetchpriority="high" @endif
          {{ $attributes->merge(['class' => 'size-full object-cover']) }}>
 @else
@@ -10,6 +10,6 @@
         $words = preg_split('/\s+/', preg_replace('/^Tim\s+/i', '', $candidate->name));
     @endphp
     <div {{ $attributes->merge(['class' => "grid size-full place-items-center $tone"]) }} role="img" aria-label="Logo {{ $candidate->name }}">
-        <span class="text-5xl font-extrabold tracking-tight">{{ mb_strtoupper(mb_substr($words[0], 0, 2)) }}</span>
+        <span @class(['font-extrabold tracking-tight', 'text-5xl' => ! $thumb])>{{ mb_strtoupper(mb_substr($words[0], 0, 2)) }}</span>
     </div>
 @endif

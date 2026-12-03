@@ -54,7 +54,7 @@
 
             <div class="w-[300px] rounded-t-[28px] border-[10px] border-b-0 border-navy bg-white p-4 pb-6 text-left shadow-2xl sm:w-[320px]">
                 <div class="flex items-center gap-3">
-                    <x-avatar src="{{ asset('img/people/p08.webp') }}" name="Raka" :size="40" />
+                    <x-avatar src="{{ asset('img/people/thumb/p08.webp') }}" name="Raka" :size="40" />
                     <div><p class="text-sm font-semibold">Hai, Raka</p><p class="text-xs text-ink-3">Siap dukung jagoanmu?</p></div>
                 </div>
                 <div class="relative mt-4 overflow-hidden rounded-card bg-gradient-to-br from-blue to-blue-deep p-4 text-white">
@@ -68,7 +68,7 @@
                     @foreach ($leaders as $i => $c)
                         <li class="flex items-center gap-3 rounded-control bg-cloud px-3 py-2 text-[13px]">
                             <span class="w-3 font-semibold text-ink-3">{{ $i + 1 }}</span>
-                            <span class="size-8 overflow-hidden rounded-control"><x-candidate-photo :candidate="$c" class="text-[10px]" /></span>
+                            <span class="size-8 overflow-hidden rounded-control"><x-candidate-photo :candidate="$c" :thumb="true" class="text-[10px]" /></span>
                             <span class="flex-1 truncate font-medium">{{ $c->name }}</span>
                             <span class="tabular-nums">{{ angka($c->votes_count) }}</span>
                         </li>
@@ -120,7 +120,7 @@
                 <div>
                     <div class="flex -space-x-2">
                         @foreach (['p01', 'p09', 'p05', 'p12'] as $p)
-                            <img src="{{ asset("img/people/$p.webp") }}" alt="" width="40" height="40" loading="lazy" class="size-10 rounded-control border-2 border-cloud object-cover">
+                            <img src="{{ asset("img/people/thumb/$p.webp") }}" alt="" width="40" height="40" loading="lazy" class="size-10 rounded-control border-2 border-cloud object-cover">
                         @endforeach
                     </div>
                     <blockquote class="mt-4 text-base leading-relaxed font-medium">“Seru banget, beli kuota sekalian bikin tim sekolahku juara.”</blockquote>
@@ -233,7 +233,7 @@
 
     {{-- CTA --}}
     <section class="container-page">
-        <div class="relative overflow-hidden rounded-card bg-gradient-to-br from-blue to-[#5cc8f2] px-6 py-14 text-center text-white sm:py-20">
+        <div class="relative overflow-hidden rounded-card bg-gradient-to-br from-blue-deep to-blue px-6 py-14 text-center text-white sm:py-20">
             <img src="{{ asset('img/illus/ballot-box.webp') }}" alt="" width="237" height="233" loading="lazy" class="absolute right-4 -bottom-6 hidden w-52 lg:block">
             <img src="{{ asset('img/illus/sim-card.webp') }}" alt="" width="151" height="171" loading="lazy" class="absolute top-8 left-8 hidden w-24 -rotate-12 lg:block">
             <h2 class="h-section relative mx-auto max-w-xl">Suaramu <em>berarti</em>. Mulai dukung hari ini.</h2>

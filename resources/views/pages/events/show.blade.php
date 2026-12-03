@@ -104,7 +104,7 @@
                                     @php $pct = round($c->votes_count / $total * 100); @endphp
                                     <li class="flex items-center gap-4 border-b border-line px-5 py-4 last:border-0" data-candidate="{{ $c->id }}">
                                         <span @class(['grid size-9 shrink-0 place-items-center rounded-control text-sm font-bold', 'bg-yellow' => $i === 0, 'bg-cloud' => $i > 0])>{{ $i + 1 }}</span>
-                                        <span class="size-12 shrink-0 overflow-hidden rounded-control bg-cloud"><x-candidate-photo :candidate="$c" class="text-sm" /></span>
+                                        <span class="size-12 shrink-0 overflow-hidden rounded-control bg-cloud"><x-candidate-photo :candidate="$c" :thumb="true" class="text-sm" /></span>
                                         <div class="min-w-0 flex-1">
                                             <div class="flex items-baseline justify-between gap-3">
                                                 <a href="{{ route('events.candidate', [$event, $c]) }}" class="truncate font-semibold hover:text-blue-deep">{{ $c->name }}</a>

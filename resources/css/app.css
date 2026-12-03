@@ -24,13 +24,13 @@
     --color-yellow: #ffdb1f;
     --color-yellow-50: #fff8d6;
     --color-pink: #ff4fa3;
-    --color-pink-deep: #d61f7a;
+    --color-pink-deep: #b8136a;
     --color-pink-50: #ffe8f3;
     --color-cream: #fff4de;
     --color-cloud: #f3f7fc;
     --color-line: #e3e9f2;
     --color-ink-2: #4a5470;
-    --color-ink-3: #6b7590;
+    --color-ink-3: #5a6480;
     --color-success: #13804a;
     --color-success-50: #e6f6ed;
     --color-danger: #c62828;
@@ -89,15 +89,15 @@
     .btn-sm { @apply min-h-9 px-3.5 text-[13px]; }
     .btn-primary { @apply bg-yellow text-navy hover:bg-[#f5cf00]; }
     .btn-dark { @apply bg-navy text-white hover:bg-navy-700; }
-    .btn-blue { @apply bg-blue text-white hover:bg-blue-deep; }
+    .btn-blue { @apply bg-blue-deep text-white hover:bg-[#005f92]; }
     .btn-outline { @apply border border-line bg-white text-navy hover:border-navy/40; }
     .btn-ghost { @apply text-navy hover:bg-cloud; }
     .btn-icon { @apply min-h-11 w-11 px-0; }
 
     .badge { @apply inline-flex items-center gap-1.5 rounded-control px-2.5 py-1 text-xs font-semibold; }
     .badge-dot::before { content: ''; @apply size-1.5 rounded-full bg-current; }
-    .badge-open { @apply bg-blue-50 text-blue-deep; }
-    .badge-live { @apply bg-pink text-white; }
+    .badge-open { @apply bg-blue-50 text-[#006aa3]; }
+    .badge-live { @apply bg-pink text-navy; }
     .badge-soon { @apply bg-yellow-50 text-[#8a6d00]; }
     .badge-done { @apply bg-cloud text-ink-2; }
     .vote-chip { @apply inline-flex items-center gap-1 rounded-control bg-yellow px-2 py-1 text-xs font-bold text-navy; }

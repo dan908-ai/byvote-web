@@ -1,7 +1,7 @@
 <x-layouts.app title="Masuk">
     <section class="container-page grid max-w-5xl items-center gap-10 pt-12 lg:grid-cols-2">
         <div class="hidden lg:block">
-            <div class="relative overflow-hidden rounded-card bg-gradient-to-br from-blue to-[#5cc8f2] p-10 text-white">
+            <div class="relative overflow-hidden rounded-card bg-gradient-to-br from-blue-deep to-blue p-10 text-white">
                 <img src="{{ asset('img/illus/ballot-box.webp') }}" alt="" width="237" height="233" class="ml-auto w-48">
                 <h2 class="mt-4 text-3xl font-semibold tracking-tight">Satu nomor by.U, satu <em>suara</em> yang berarti</h2>
                 <p class="mt-3 text-white">Nomor baru langsung dapat 2 suara sambutan.</p>
