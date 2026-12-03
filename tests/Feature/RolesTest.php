@@ -1,0 +1,68 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Candidate;
+use App\Models\User;
+use App\Models\Vote;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class RolesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_regular_user_cannot_open_panitia_or_admin(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user)->get('/panitia')->assertForbidden();
+        $this->actingAs($user)->get('/admin')->assertForbidden();
+    }
+
+    public function test_panitia_sees_only_own_events_and_can_export(): void
+    {
+        $panitia = User::factory()->panitia()->create();
+        $mine = $this->makeEvent();
+        $mine->update(['owner_id' => $panitia->id, 'name' => 'Event Milikku']);
+        $other = $this->makeEvent();
+        $other->update(['name' => 'Event Orang Lain']);
+
+        $this->actingAs($panitia)->get('/panitia')->assertOk()->assertSee('Event Milikku')->assertDontSee('Event Orang Lain');
+        $this->actingAs($panitia)->get("/panitia/event/{$mine->slug}/export")->assertOk()->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
+        $this->actingAs($panitia)->get("/panitia/event/{$other->slug}/export")->assertForbidden();
+    }
+
+    public function test_csv_export_neutralises_formula_injection(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $event = $this->makeEvent();
+        Candidate::first()->update(['name' => '=HYPERLINK("http://evil")']);
+
+        $csv = $this->actingAs($admin)->get("/panitia/event/{$event->slug}/export")->streamedContent();
+        $this->assertStringContainsString("'=HYPERLINK", $csv);
+    }
+
+    public function test_admin_can_moderate_message_and_block_user(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $user = User::factory()->create();
+        $c = $this->makeEvent()->candidates()->first();
+        $vote = Vote::create(['user_id' => $user->id, 'candidate_id' => $c->id, 'category_id' => $c->category_id, 'amount' => 1, 'message' => 'Pesan buruk']);
+
+        $this->actingAs($admin)->patch("/admin/vote/{$vote->id}/moderasi")->assertRedirect();
+        $this->assertTrue($vote->fresh()->is_hidden);
+        $this->get('/event/'.$c->category->event->slug)->assertDontSee('Pesan buruk');
+
+        $this->actingAs($admin)->patch("/admin/user/{$user->id}/blokir")->assertRedirect();
+        $this->assertTrue($user->fresh()->is_blocked);
+
+        $this->actingAs($admin)->patch("/admin/user/{$admin->id}/blokir")->assertStatus(422);
+    }
+
+    public function test_panitia_cannot_moderate(): void
+    {
+        $panitia = User::factory()->panitia()->create();
+        $user = User::factory()->create();
+        $this->actingAs($panitia)->patch("/admin/user/{$user->id}/blokir")->assertForbidden();
+    }
+}
