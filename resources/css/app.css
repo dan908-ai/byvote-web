@@ -73,18 +73,29 @@
 @layer components {
     .container-page { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-0; }
 
-    .eyebrow { @apply inline-flex items-center gap-2 text-sm font-semibold text-blue-deep; }
-    .eyebrow::before { content: ''; @apply inline-block size-2 rounded-[2px] bg-blue; }
+    /* Pola Figma: label section bertanda kurung, mis. "[ Cara Kerja ]". */
+    .eyebrow { @apply inline-flex items-center gap-1.5 text-sm font-medium text-blue-deep; }
+    .eyebrow::before { content: '['; }
+    .eyebrow::after { content: ']'; }
 
     .h-display { @apply text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl lg:text-[4.5rem]; }
     .h-section { @apply text-[2rem] leading-[1.1] font-semibold tracking-[-0.025em] sm:text-[2.75rem]; }
     .lead { @apply text-base leading-relaxed text-ink-2 sm:text-lg; }
 
     .card { @apply rounded-card border border-line bg-white; box-shadow: var(--shadow-card); }
+    .lift { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+    .lift:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgb(10 17 40 / .04), 0 24px 40px -20px rgb(10 17 40 / .28); }
+    .lift img.zoom { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .lift:hover img.zoom { transform: scale(1.05); }
 
     .btn {
-        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 select-none disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-5 text-sm font-semibold whitespace-nowrap select-none disabled:cursor-not-allowed disabled:opacity-50;
+        transition: background-color .15s, border-color .15s, color .15s, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s;
     }
+    .btn:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 10px 20px -12px rgb(10 17 40 / .45); }
+    .btn:not(:disabled):active { transform: translateY(0) scale(.97); box-shadow: none; }
+    .btn > svg:last-child { transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+    .btn:hover > svg:last-child { transform: translate(2px, -2px); }
     .btn-lg { @apply min-h-[52px] px-6 text-base; }
     .btn-sm { @apply min-h-9 px-3.5 text-[13px]; }
     .btn-primary { @apply bg-yellow text-navy hover:bg-[#f5cf00]; }
@@ -113,7 +124,7 @@
     .tab[aria-current='page'], .tab[aria-selected='true'] { @apply bg-white text-navy shadow-sm; }
 
     .progress { @apply h-1.5 w-full overflow-hidden rounded-full bg-cloud; }
-    .progress > span { @apply block h-full rounded-full bg-blue transition-[width] duration-500; }
+    .progress > span { @apply block h-full rounded-full bg-blue; transition: width .9s cubic-bezier(.2,.8,.2,1); }
 
     .avatar { @apply inline-grid shrink-0 place-items-center overflow-hidden rounded-control bg-blue-50 text-xs font-bold text-navy; }
     .avatar img { @apply size-full object-cover; }
@@ -134,4 +145,46 @@ dialog.sheet {
 dialog.sheet::backdrop { background: rgb(10 17 40 / 0.55); }
 @media (min-width: 640px) {
     dialog.sheet { margin: auto; max-width: 440px; border-radius: var(--radius-card); }
+}
+
+/* ---------- Animasi ----------
+ * Semua gerakan hanya aktif jika pengguna tidak meminta reduced motion.
+ * [data-reveal] muncul saat masuk viewport (diatur di app.js), .enter untuk hero saat halaman dibuka.
+ */
+@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { 0% { opacity: 0; transform: scale(.6) rotate(-8deg); } 70% { transform: scale(1.06) rotate(2deg); } 100% { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-12px) rotate(var(--r, 0deg)); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(24px); } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes flash { 0% { background-color: rgb(255 219 31 / .45); } 100% { background-color: transparent; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-16px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes live-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.ticker { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+@keyframes tick { 0% { transform: translateY(-40%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+    .enter { opacity: 0; animation: fade-up .8s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+    @keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
+    .enter-rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+    .enter-pop { opacity: 0; animation: pop-in .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i, 0) * 120ms + 500ms); }
+    .float { animation: float 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    .spin-slow { animation: spin-slow 18s linear infinite; }
+    .drift { animation: drift 14s ease-in-out infinite; }
+
+    .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+    .js [data-reveal='left'] { transform: translateX(-32px); }
+    .js [data-reveal='right'] { transform: translateX(32px); }
+    .js [data-reveal='zoom'] { transform: scale(.94); }
+    .js [data-reveal].is-in { opacity: 1; transform: none; }
+
+    .ticker-track { animation: marquee 22s linear infinite; }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .bump { animation: bump .45s cubic-bezier(.2,.8,.2,1); }
+    .flash { animation: flash 1.4s ease-out; }
+    .toast { animation: toast-in .35s cubic-bezier(.2,.8,.2,1); }
+    .badge-live.badge-dot::before { animation: live-dot 1.4s ease-in-out infinite; }
+    [data-cd-part].tick { display: inline-block; animation: tick .35s cubic-bezier(.2,.8,.2,1); }
+    dialog.sheet[open] { animation: fade-up .3s cubic-bezier(.2,.8,.2,1); }
 }

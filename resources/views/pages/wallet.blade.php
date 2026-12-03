@@ -11,9 +11,9 @@
 
         <div class="mt-8 grid gap-5 lg:grid-cols-[1.15fr_1fr]">
             <div class="relative overflow-hidden rounded-card bg-gradient-to-br from-blue to-blue-deep p-6 text-white sm:p-8">
-                <img src="{{ asset('img/illus/ballot-box.webp') }}" alt="" width="237" height="233" class="absolute -right-4 -bottom-6 w-40 sm:w-52">
+                <img src="{{ asset('img/illus/ballot-box.webp') }}" alt="" width="237" height="233" class="float absolute -right-4 -bottom-6 w-40 sm:w-56">
                 <p class="flex items-center gap-2 text-sm font-medium"><x-icon name="wallet" size="16" />Saldo suara</p>
-                <p class="mt-3 text-6xl font-bold tracking-tight tabular-nums">{{ angka($balance) }} <span class="text-lg font-medium">suara siap dipakai</span></p>
+                <p class="mt-3 text-6xl font-bold tracking-tight tabular-nums"><span data-count-up="{{ $balance }}">{{ angka($balance) }}</span> <span class="text-lg font-medium">suara siap dipakai</span></p>
                 @if ($expiringSoon > 0)
                     <p class="mt-4 inline-flex items-center gap-2 rounded-control bg-yellow px-3 py-1.5 text-xs font-semibold text-navy"><x-icon name="clock" size="13" />{{ $expiringSoon }} suara berakhir dalam 7 hari</p>
                 @endif
@@ -37,7 +37,7 @@
         </div>
 
         <div class="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-            <section class="card p-5 sm:p-6" aria-labelledby="riwayat">
+            <section class="card p-5 sm:p-6" aria-labelledby="riwayat" data-reveal>
                 <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <h2 id="riwayat" class="text-lg font-semibold">Riwayat suara</h2>
                     <nav class="tabs" aria-label="Filter riwayat">

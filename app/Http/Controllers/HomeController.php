@@ -27,7 +27,7 @@ class HomeController extends Controller
         $spotlight = $events->filter(fn ($e) => $e->isOpen())->sortByDesc('votes_total')->first();
         $spotCategory = $spotlight?->categories()->first();
         $leaders = $spotCategory
-            ? $spotCategory->candidates()->with('category')->orderByDesc('votes_count')->take(3)->get()
+            ? $spotCategory->candidates()->with('category')->orderByDesc('votes_count')->take(4)->get()
             : collect();
 
         $feed = Vote::visible()->with(['user', 'candidate'])->latest('id')->take(3)->get();
@@ -38,6 +38,6 @@ class HomeController extends Controller
             'supporters' => User::whereHas('votes')->count(),
         ];
 
-        return view('pages.home', compact('events', 'featured', 'ballots', 'spotlight', 'leaders', 'feed', 'stats'));
+        return view('pages.home', compact('events', 'featured', 'ballots', 'spotlight', 'spotCategory', 'leaders', 'feed', 'stats'));
     }
 }

@@ -1,4 +1,4 @@
-@props(['title' => null, 'description' => null, 'overlayNav' => false, 'bodyClass' => 'bg-cloud', 'preload' => null])
+@props(['title' => null, 'description' => null, 'overlayNav' => false, 'bodyClass' => 'bg-cloud', 'preload' => null, 'bare' => false])
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -16,6 +16,7 @@
     <meta property="og:image" content="{{ asset('img/og.jpg') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script nonce="{{ Vite::cspNonce() }}">document.documentElement.classList.add('js')</script>
     {{ $preload }}
     @foreach (['node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2', 'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2'] as $font)
         <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset($font) }}" crossorigin>
@@ -25,14 +26,18 @@
 <body class="min-h-dvh {{ $bodyClass ?? 'bg-cloud' }}">
 <a href="#konten" class="skip-link">Langsung ke konten</a>
 
-@include('partials.navbar', ['overlay' => $overlayNav ?? false])
+@unless ($bare)
+    @include('partials.navbar', ['overlay' => $overlayNav ?? false])
+@endunless
 
-<main id="konten" class="pb-24 lg:pb-0">
+<main id="konten" @class(['pb-24 lg:pb-0' => ! $bare])>
     {{ $slot }}
 </main>
 
-@include('partials.footer')
-@include('partials.bottom-nav')
+@unless ($bare)
+    @include('partials.footer')
+    @include('partials.bottom-nav')
+@endunless
 @auth @include('partials.vote-dialog') @endauth
 
 <div id="toast-root" class="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center px-4" aria-live="polite" role="status">

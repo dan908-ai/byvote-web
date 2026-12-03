@@ -22,8 +22,8 @@
                         <p class="flex items-center gap-2 text-sm font-medium"><x-icon name="clock" size="16" class="text-yellow" />{{ $status === 'buka' ? 'Voting berakhir dalam' : 'Voting dibuka dalam' }}</p>
                         <div class="mt-3 flex items-center gap-2 text-center" role="timer" aria-live="off">
                             @foreach (['d' => 'Hari', 'h' => 'Jam', 'm' => 'Menit', 's' => 'Detik'] as $k => $l)
-                                <div @class(['w-16 rounded-control py-2', 'bg-yellow text-navy' => $k === 's', 'bg-navy-700' => $k !== 's'])>
-                                    <span class="block text-2xl font-bold tabular-nums" data-{{ $k }}>--</span><span class="text-[11px]">{{ $l }}</span>
+                                <div class="w-16 overflow-hidden rounded-control bg-navy-700 py-2">
+                                    <span @class(['block text-2xl font-bold tabular-nums', 'text-yellow' => $k === 's']) data-{{ $k }}>--</span><span class="text-[11px]">{{ $l }}</span>
                                 </div>
                             @endforeach
                         </div>
@@ -99,11 +99,11 @@
                                 <h2 class="font-semibold">Klasemen {{ $active?->name }}</h2>
                                 <p class="text-sm text-ink-3"><span class="font-semibold text-navy tabular-nums" data-total-votes>{{ angka($candidates->sum('votes_count')) }}</span> suara</p>
                             </div>
-                            <ol>
+                            <ol data-rank-list>
                                 @foreach ($ranked as $i => $c)
                                     @php $pct = round($c->votes_count / $total * 100); @endphp
                                     <li class="flex items-center gap-4 border-b border-line px-5 py-4 last:border-0" data-candidate="{{ $c->id }}">
-                                        <span @class(['grid size-9 shrink-0 place-items-center rounded-control text-sm font-bold', 'bg-yellow' => $i === 0, 'bg-cloud' => $i > 0])>{{ $i + 1 }}</span>
+                                        <span @class(['grid size-9 shrink-0 place-items-center rounded-control text-sm font-bold', 'bg-yellow' => $i === 0, 'bg-cloud' => $i > 0]) data-rank>{{ $i + 1 }}</span>
                                         <span class="size-12 shrink-0 overflow-hidden rounded-control bg-cloud"><x-candidate-photo :candidate="$c" :thumb="true" class="text-sm" /></span>
                                         <div class="min-w-0 flex-1">
                                             <div class="flex items-baseline justify-between gap-3">
@@ -123,7 +123,7 @@
                         <h2 class="sr-only">Kandidat {{ $active?->name }}</h2>
                         <div class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                             @foreach ($ranked as $i => $c)
-                                <x-candidate-card :candidate="$c" :event="$event" :rank="$i + 1" :total="$total" :my-votes="(int) ($myVotes[$c->id] ?? 0)" :eager="$i < 2" />
+                                <div data-reveal style="--i:{{ $i % 3 }}"><x-candidate-card :candidate="$c" :event="$event" :rank="$i + 1" :total="$total" :my-votes="(int) ($myVotes[$c->id] ?? 0)" :eager="$i < 2" /></div>
                             @endforeach
                         </div>
                     @endif
@@ -142,13 +142,27 @@
                 </div>
 
                 <aside class="space-y-5">
+                    @if ($feed->isNotEmpty())
+                        <div class="flex items-center gap-3 overflow-hidden rounded-card bg-navy py-2 pr-0 pl-2 text-xs text-white" aria-hidden="true">
+                            <span class="badge badge-live badge-dot shrink-0">Vote masuk</span>
+                            <div class="ticker relative flex-1 overflow-hidden">
+                                <div class="ticker-track flex w-max gap-6 whitespace-nowrap">
+                                    @foreach ([1, 2] as $_)
+                                        @foreach ($feed as $v)
+                                            <span><b class="text-yellow">+{{ $v->amount }}</b> → {{ $v->candidate->name }}</span>
+                                        @endforeach
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @endif
                     <section class="card p-5" aria-labelledby="feed-title">
                         <div class="flex items-center justify-between">
                             <h2 id="feed-title" class="text-lg font-semibold">Feed dukungan</h2>
                             @if ($status === 'buka')<span class="badge badge-live badge-dot">LIVE</span>@endif
                         </div>
                         @forelse ($feed as $v)
-                            <article class="mt-3 rounded-card bg-cloud p-3">
+                            <article class="enter mt-3 rounded-card bg-cloud p-3" style="--i:{{ $loop->index }}">
                                 <div class="flex items-start gap-3">
                                     <x-avatar :user="$v->is_anonymous ? null : $v->user" :name="$v->supporterName()" :size="32" />
                                     <div class="min-w-0 flex-1 text-[13px]">

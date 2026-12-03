@@ -3,6 +3,66 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const fmt = (n) => new Intl.NumberFormat('id-ID').format(n);
+const motionOk = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Ulang animasi CSS satu kali (bump/flash) */
+function replay(el, cls) {
+    if (!motionOk || !el) return;
+    el.classList.toggle(cls, false);
+    void el.offsetWidth;
+    el.classList.toggle(cls, true);
+}
+
+/* Hitung naik angka: <span data-count-up="1234">0</span> */
+function countUp(el) {
+    const target = Number(el.dataset.countUp);
+    const suffix = el.dataset.suffix || '';
+    if (!motionOk || !target) { el.textContent = fmt(target) + suffix; return; }
+    const dur = 1200;
+    const t0 = performance.now();
+    const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = fmt(Math.round(target * eased)) + suffix;
+        if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
+/* Bar progres tumbuh dari 0 */
+function growBars(root) {
+    if (!motionOk) return;
+    $$('.progress > span', root).forEach((bar) => {
+        const w = bar.style.width;
+        bar.style.transition = 'none';
+        bar.style.width = '0%';
+        void bar.offsetWidth;
+        bar.style.transition = '';
+        requestAnimationFrame(() => { bar.style.width = w; });
+    });
+}
+
+/* Muncul saat discroll */
+const revealEls = $$('[data-reveal]');
+const countEls = $$('[data-count-up]');
+if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target;
+            io.unobserve(el);
+            if (el.hasAttribute('data-count-up')) { countUp(el); return; }
+            el.classList.add('is-in');
+            growBars(el);
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    revealEls.forEach((el) => io.observe(el));
+    countEls.forEach((el) => io.observe(el));
+} else {
+    revealEls.forEach((el) => el.classList.add('is-in'));
+    countEls.forEach(countUp);
+}
+$$('[data-grow]').forEach(growBars);
 
 /* Toast */
 function toast(message) {
@@ -25,7 +85,12 @@ function tickCountdowns() {
         const parts = { d: Math.floor(s / 86400), h: Math.floor((s % 86400) / 3600), m: Math.floor((s % 3600) / 60), s: s % 60 };
         for (const [k, v] of Object.entries(parts)) {
             const t = el.querySelector(`[data-${k}]`);
-            if (t) t.textContent = String(v).padStart(2, '0');
+            const next = String(v).padStart(2, '0');
+            if (t && t.textContent !== next) {
+                t.textContent = next;
+                t.setAttribute('data-cd-part', '');
+                replay(t, 'tick');
+            }
         }
     });
 }
@@ -106,13 +171,32 @@ if (live) {
             if (!res.ok) return;
             const data = await res.json();
             data.candidates.forEach((c) => {
-                const card = $(`[data-candidate="${c.id}"]`);
-                if (!card) return;
-                const v = $('[data-votes]', card); if (v) v.textContent = `${c.votes_label} suara`;
-                const p = $('[data-pct]', card); if (p) p.textContent = `${c.pct}%`;
-                const b = $('[data-bar]', card); if (b) b.style.width = `${c.pct}%`;
+                $$(`[data-candidate="${c.id}"]`).forEach((card) => {
+                    const v = $('[data-votes]', card);
+                    const label = `${c.votes_label} suara`;
+                    if (v && v.textContent.trim() !== label) { v.textContent = label; replay(v, 'bump'); replay(card, 'flash'); }
+                    const p = $('[data-pct]', card); if (p) p.textContent = `${c.pct}%`;
+                    const b = $('[data-bar]', card); if (b) b.style.width = `${c.pct}%`;
+                });
             });
-            const total = $('[data-total-votes]'); if (total) total.textContent = fmt(data.total);
+            // Urutkan ulang daftar peringkat dengan animasi FLIP.
+            $$('[data-rank-list]').forEach((list) => {
+                const order = [...data.candidates].sort((a, b) => b.votes - a.votes).map((c) => String(c.id));
+                const items = [...list.children];
+                const first = new Map(items.map((el) => [el, el.getBoundingClientRect().top]));
+                items.sort((a, b) => order.indexOf(a.dataset.candidate) - order.indexOf(b.dataset.candidate)).forEach((el, i) => {
+                    list.appendChild(el);
+                    const r = $('[data-rank]', el); if (r) r.textContent = i + 1;
+                });
+                if (!motionOk) return;
+                items.forEach((el) => {
+                    const dy = first.get(el) - el.getBoundingClientRect().top;
+                    if (!dy) return;
+                    el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' });
+                });
+            });
+            const total = $('[data-total-votes]');
+            if (total && total.textContent !== fmt(data.total)) { total.textContent = fmt(data.total); replay(total, 'bump'); }
         } catch (_) { /* jaringan putus, coba lagi nanti */ }
     };
     setInterval(refresh, 10000);
@@ -120,6 +204,58 @@ if (live) {
 
 /* OTP: hanya angka */
 const otp = $('[data-otp]');
-otp?.addEventListener('input', () => {
-    otp.value = otp.value.replace(/\D/g, '').slice(0, 6);
+if (otp) {
+    const boxes = $$('[data-otp-box]');
+    const paint = () => {
+        const v = otp.value;
+        const focused = document.activeElement === otp;
+        boxes.forEach((b, i) => {
+            const had = b.textContent;
+            b.textContent = v[i] || '';
+            const active = focused && i === Math.min(v.length, boxes.length - 1);
+            b.classList.toggle('border-blue', active);
+            b.classList.toggle('ring-3', active);
+            b.classList.toggle('ring-blue/20', active);
+            b.classList.toggle('bg-cloud', !!v[i]);
+            if (v[i] && !had) replay(b, 'bump');
+        });
+    };
+    otp.addEventListener('input', () => {
+        otp.value = otp.value.replace(/\D/g, '').slice(0, 6);
+        paint();
+    });
+    otp.addEventListener('focus', paint);
+    otp.addEventListener('blur', paint);
+    paint();
+}
+
+/* Tombol kirim ulang OTP dengan hitung mundur */
+$$('[data-resend]').forEach((btn) => {
+    let left = Number(btn.dataset.resend);
+    const label = btn.textContent;
+    btn.disabled = true;
+    const t = setInterval(() => {
+        left -= 1;
+        btn.textContent = left > 0 ? `Kirim ulang kode dalam 00:${String(left).padStart(2, '0')}` : label;
+        if (left <= 0) { btn.disabled = false; clearInterval(t); }
+    }, 1000);
+    btn.textContent = `Kirim ulang kode dalam 00:${String(left).padStart(2, '0')}`;
+});
+
+/* Toko: ?tab=ballot langsung ke bagiannya */
+const tabParam = new URLSearchParams(location.search).get('tab');
+if (tabParam && !location.hash && document.getElementById(tabParam)?.matches('section')) {
+    document.getElementById(tabParam).scrollIntoView({ block: 'start' });
+}
+
+/* Carousel testimoni */
+$$('[data-carousel]').forEach((root) => {
+    const track = $('[data-carousel-track]', root);
+    const go = (dir) => {
+        const card = track.firstElementChild;
+        const step = card ? card.getBoundingClientRect().width + 20 : track.clientWidth;
+        track.scrollBy({ left: dir * step, behavior: motionOk ? 'smooth' : 'auto' });
+    };
+    $('[data-carousel-prev]', root)?.addEventListener('click', () => go(-1));
+    $('[data-carousel-next]', root)?.addEventListener('click', () => go(1));
 });

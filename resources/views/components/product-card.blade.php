@@ -1,5 +1,5 @@
 @props(['product', 'highlight' => false])
-<article @class(['card relative flex flex-col p-6', 'border-2 !border-blue' => $highlight])>
+<article @class(['card lift relative flex flex-col p-6', 'border-2 !border-blue lg:py-8' => $highlight])>
     <div class="flex items-start justify-between gap-3">
         <span class="grid size-11 place-items-center rounded-control bg-blue-50 text-blue-deep">
             <x-icon :name="$product->type === 'kartu' ? 'sim' : ($product->type === 'ballot' ? 'ballot' : 'signal')" size="20" />

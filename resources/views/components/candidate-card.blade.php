@@ -3,9 +3,9 @@
     $pct = round($candidate->votes_count / max(1, $total) * 100);
     $open = $event->isOpen();
 @endphp
-<article @class(['card flex flex-col overflow-hidden', 'ring-2 ring-yellow' => $rank === 1 && $candidate->votes_count > 0]) data-candidate="{{ $candidate->id }}">
+<article @class(['card lift group flex h-full flex-col overflow-hidden', 'ring-2 ring-yellow' => $rank === 1 && $candidate->votes_count > 0]) data-candidate="{{ $candidate->id }}">
     <a href="{{ route('events.candidate', [$event, $candidate]) }}" class="relative block aspect-[4/5] overflow-hidden bg-cloud">
-        <x-candidate-photo :candidate="$candidate" :eager="$eager" />
+        <x-candidate-photo :candidate="$candidate" :eager="$eager" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
         <span @class(['badge absolute top-3 left-3', 'bg-yellow text-navy' => $rank === 1, 'bg-navy text-white' => $rank !== 1])>
             @if ($rank === 1)<x-icon name="trophy" size="13" />@endif #{{ $rank }}
         </span>

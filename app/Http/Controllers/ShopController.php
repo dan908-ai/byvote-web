@@ -9,10 +9,22 @@ class ShopController extends Controller
 {
     public function __invoke(Request $request)
     {
-        $tab = array_key_exists($request->query('tab'), Product::TYPES) ? $request->query('tab') : 'paket';
-        $products = Product::active()->where('type', $tab)->orderBy('sort')->orderBy('price')->get();
-        $ballots = Product::active()->where('type', 'ballot')->orderBy('price')->get();
+        $all = Product::active()->orderBy('price')->get()->groupBy('type');
 
-        return view('pages.shop', compact('tab', 'products', 'ballots'));
+        // Kartu harga: produk unggulan di tengah, seperti di Figma.
+        $paket = $all->get('paket', collect())->values();
+        $featured = $paket->firstWhere('is_featured', true);
+        if ($paket->count() === 3 && $featured) {
+            $others = $paket->reject(fn ($p) => $p->is($featured))->values();
+            $paket = collect([$others[0], $featured, $others[1]]);
+        }
+
+        return view('pages.shop', [
+            'paket' => $paket,
+            'ballots' => $all->get('ballot', collect()),
+            'kartu' => $all->get('kartu', collect()),
+            'balance' => $request->user()?->voteBalance(),
+            'focus' => array_key_exists($request->query('tab'), Product::TYPES) ? $request->query('tab') : null,
+        ]);
     }
 }

@@ -23,6 +23,7 @@ $paths = [
     'user' => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     'chevron-right' => '<path d="m9 6 6 6-6 6"/>',
     'chevron-down' => '<path d="m6 9 6 6 6-6"/>',
+    'chevron-up' => '<path d="m6 15 6-6 6 6"/>',
     'sparkle' => '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
     'shield' => '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
     'sim' => '<path d="M6 3h8l4 4v14H6z"/><rect x="9" y="11" width="6" height="6" rx="1"/>',
