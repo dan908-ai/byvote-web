@@ -24,7 +24,7 @@ class AuthFlowTest extends TestCase
         $code = session('demo_otp');
         $this->assertMatchesRegularExpression('/^\d{6}$/', $code);
 
-        $this->get('/masuk/verifikasi')->assertOk()->assertSee('0851 •••• 6789')->assertSee($code);
+        $this->get('/masuk/verifikasi')->assertOk()->assertSee('+62 851 •••• 6789')->assertSee($code);
 
         $this->post('/masuk/verifikasi', ['code' => $code])->assertRedirect('/dompet');
         $this->assertAuthenticated();

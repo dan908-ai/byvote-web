@@ -32,7 +32,7 @@ class AuditText
             'moderation.show' => 'Pesan dukungan #'.($p['vote_id'] ?? '').' ditampilkan lagi',
             'user.block' => 'Akun #'.($p['user_id'] ?? '').' dibekukan',
             'user.unblock' => 'Akun #'.($p['user_id'] ?? '').' dipulihkan',
-            'conversion.update' => 'Konversi “'.($p['product'] ?? '').'” '.($p['from'] ?? '').' → '.($p['to'] ?? '').' suara'.(isset($p['active']) && ! $p['active'] ? ' (nonaktif)' : ''),
+            'conversion.update' => 'Konversi “'.($p['product'] ?? '').'” dari '.($p['from'] ?? '').' jadi '.($p['to'] ?? '').' suara'.(isset($p['active']) && ! $p['active'] ? ' (nonaktif)' : ''),
             'event.publish' => 'Event “'.($p['event'] ?? '').'” ditayangkan',
             'event.unpublish' => 'Event “'.($p['event'] ?? '').'” disembunyikan',
             default => $log->action,

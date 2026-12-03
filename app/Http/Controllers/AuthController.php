@@ -25,12 +25,12 @@ class AuthController extends Controller
     public function sendOtp(Request $request, OtpService $otp)
     {
         $request->validate(['msisdn' => ['required', 'string', 'max:20']], [
-            'msisdn.required' => 'Masukkan nomor by.U kamu.',
+            'msisdn.required' => 'Masukkan nomor HP kamu.',
         ]);
 
         $msisdn = OtpService::normalize($request->input('msisdn'));
         if (! $msisdn) {
-            return back()->withInput()->withErrors(['msisdn' => 'Format nomor belum benar. Contoh: 0851 2345 6789.']);
+            return back()->withInput()->withErrors(['msisdn' => 'Format nomor belum benar. Mulai dari 8, contoh 812 3456 7890.']);
         }
 
         $code = $otp->issue($msisdn);
@@ -51,10 +51,10 @@ class AuthController extends Controller
             return redirect()->route('login');
         }
 
-        $local = '0'.substr($msisdn, 2);
+        $local = substr($msisdn, 2);
 
         return view('pages.auth.verify', [
-            'masked' => substr($local, 0, 4).' •••• '.substr($local, -4),
+            'masked' => '+62 '.substr($local, 0, 3).' •••• '.substr($local, -4),
         ]);
     }
 

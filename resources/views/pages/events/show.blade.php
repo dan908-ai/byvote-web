@@ -149,7 +149,7 @@
                                 <div class="ticker-track flex w-max gap-6 whitespace-nowrap">
                                     @foreach ([1, 2] as $_)
                                         @foreach ($feed as $v)
-                                            <span><b class="text-yellow">+{{ $v->amount }}</b> → {{ $v->candidate->name }}</span>
+                                            <span><b class="text-yellow">+{{ $v->amount }}</b> untuk {{ $v->candidate->name }}</span>
                                         @endforeach
                                     @endforeach
                                 </div>

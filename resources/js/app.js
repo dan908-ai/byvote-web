@@ -301,3 +301,22 @@ $$('[data-conv-row]').forEach((row) => {
     $$('[data-conv-step]', row).forEach((b) => b.addEventListener('click', () => { input.value = Number(input.value) + Number(b.dataset.convStep); sync(); }));
     input.addEventListener('change', sync);
 });
+
+/* Nomor HP: +62 sudah tersedia, jadi isian selalu dimulai dari angka 8 (0 atau 62 di depan dibuang). */
+$$('[data-msisdn]').forEach((el) => {
+    const clean = () => { el.value = el.value.replace(/\D/g, '').replace(/^(62|0)+/, '').slice(0, 13); };
+    el.addEventListener('input', clean);
+    el.addEventListener('paste', () => requestAnimationFrame(clean));
+});
+
+/* Konfirmasi keluar untuk semua role */
+const logoutDialog = $('#logout-dialog');
+document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form.matches('[data-logout]') || !logoutDialog || form.dataset.confirmed) return;
+    e.preventDefault();
+    logoutDialog.showModal();
+    $('[data-logout-yes]', logoutDialog).onclick = () => { form.dataset.confirmed = '1'; logoutDialog.close(); form.submit(); };
+});
+$$('[data-logout-no]').forEach((b) => b.addEventListener('click', () => logoutDialog.close()));
+logoutDialog?.addEventListener('click', (e) => { if (e.target === logoutDialog) logoutDialog.close(); });

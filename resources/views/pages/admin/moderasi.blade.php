@@ -21,7 +21,7 @@
                         <div class="min-w-0 flex-1">
                             <p class="text-xs">
                                 <span class="font-semibold">{{ $m->is_anonymous ? 'Pendukung rahasia' : $m->user?->name }}</span>
-                                <span class="text-ink-3">→ {{ $m->candidate->name }} · {{ $m->amount }} suara · {{ $m->created_at->diffForHumans() }}</span>
+                                <span class="text-ink-3">untuk {{ $m->candidate->name }}, {{ $m->amount }} suara, {{ $m->created_at->diffForHumans() }}</span>
                                 @if ($risky && ! $m->is_hidden)<span class="ml-1 font-semibold text-danger">· Perlu dicek</span>@endif
                             </p>
                             <p @class(['mt-1 text-[15px]', 'text-ink-3 line-through' => $m->is_hidden])>“{{ $m->message }}”</p>

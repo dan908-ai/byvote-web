@@ -40,6 +40,19 @@
 @endunless
 @auth @include('partials.vote-dialog') @endauth
 
+@auth
+    <dialog id="logout-dialog" class="sheet" aria-labelledby="logout-title">
+        <div class="w-[min(92vw,380px)] rounded-card bg-white p-6 text-center">
+            <img src="{{ asset('img/mascot/sad.svg') }}" alt="" width="88" height="88" class="mx-auto size-[88px]">
+            <h2 id="logout-title" class="mt-4 text-xl font-semibold">Yakin ingin keluar?</h2>
+            <p class="mt-1 text-sm text-ink-2">Suaramu tetap aman di akun. Kamu bisa masuk lagi kapan saja.</p>
+            <div class="mt-6 grid grid-cols-2 gap-2">
+                <button type="button" class="btn btn-outline" data-logout-no>Batal</button>
+                <button type="button" class="btn btn-dark" data-logout-yes>Ya, keluar</button>
+            </div>
+        </div>
+    </dialog>
+@endauth
 <div id="toast-root" class="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center px-4" aria-live="polite" role="status">
     @if (session('toast'))
         <div class="toast pointer-events-auto flex max-w-md items-start gap-3 rounded-card bg-navy px-4 py-3 text-sm text-white shadow-xl">

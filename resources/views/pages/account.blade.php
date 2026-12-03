@@ -9,7 +9,7 @@
                 </div>
             </div>
             <div class="flex flex-wrap gap-2">
-                <form method="POST" action="{{ route('logout') }}">@csrf<button class="btn btn-ghost"><x-icon name="logout" size="16" />Keluar</button></form>
+                <form method="POST" action="{{ route('logout') }}" data-logout>@csrf<button class="btn btn-ghost"><x-icon name="logout" size="16" />Keluar</button></form>
             </div>
         </div>
 

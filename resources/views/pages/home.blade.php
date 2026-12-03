@@ -129,7 +129,7 @@
                         @foreach ($feed as $v)
                             <li class="enter-pop flex items-center gap-2.5" style="--i:{{ $loop->index + 4 }}">
                                 <x-avatar :user="$v->is_anonymous ? null : $v->user" :name="$v->supporterName()" :size="32" />
-                                <div class="min-w-0 flex-1 text-[13px]"><p class="truncate font-medium">{{ $v->supporterName() }}</p><p class="truncate text-ink-3">→ {{ $v->candidate->name }}</p></div>
+                                <div class="min-w-0 flex-1 text-[13px]"><p class="truncate font-medium">{{ $v->supporterName() }}</p><p class="truncate text-ink-3">untuk {{ $v->candidate->name }}</p></div>
                                 <span class="vote-chip px-2.5 py-1.5 text-sm"><x-icon name="ballot" size="14" />+{{ $v->amount }}</span>
                             </li>
                         @endforeach

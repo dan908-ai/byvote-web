@@ -78,7 +78,7 @@
                 <div class="flex items-center justify-between"><h2 class="text-lg font-semibold">Antrean moderasi</h2><a href="{{ route('admin.index', 'moderasi') }}" class="text-sm font-semibold text-blue-deep hover:underline">Buka</a></div>
                 <ul class="mt-4 space-y-3">
                     @forelse ($queue as $m)
-                        <li class="rounded-control bg-cloud p-3 text-sm"><p class="text-xs text-ink-3">{{ $m->user?->name }} → {{ $m->candidate->name }}</p><p class="mt-0.5 line-clamp-2">“{{ $m->message }}”</p></li>
+                        <li class="rounded-control bg-cloud p-3 text-sm"><p class="text-xs text-ink-3">{{ $m->user?->name }} untuk {{ $m->candidate->name }}</p><p class="mt-0.5 line-clamp-2">“{{ $m->message }}”</p></li>
                     @empty
                         <li class="text-sm text-ink-3">Tidak ada pesan menunggu.</li>
                     @endforelse

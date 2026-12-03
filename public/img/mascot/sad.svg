@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+<rect width="108" height="108" rx="20" fill="#e8f6fd"/>
+<g transform="rotate(0 54 60)">
+<g transform="rotate(-8 56 24)"><rect x="42" y="8" width="26" height="30" rx="3" fill="#fff" stroke="#0a1128" stroke-width="3"/><path d="M49 22l4 4 8-9" stroke="#0a9ee0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="20" y="32" width="68" height="60" rx="10" fill="#ffdb1f" stroke="#0a1128" stroke-width="3.5"/>
+<rect x="36" y="38" width="36" height="5" rx="2.5" fill="#0a1128"/>
+<path d="M88 44v38a10 10 0 0 1-10 10" stroke="#c9a600" stroke-width="5" fill="none" opacity=".55"/>
+<circle cx="32" cy="68" r="4" fill="#ff4fa3" opacity=".45"/><circle cx="76" cy="68" r="4" fill="#ff4fa3" opacity=".45"/>
+<circle cx="41" cy="58" r="4.5" fill="#0a1128"/><circle cx="67" cy="58" r="4.5" fill="#0a1128"/><path d="M34 50l10-3M74 50l-10-3" stroke="#0a1128" stroke-width="3" stroke-linecap="round"/><path d="M46 76q8-6 16 0" stroke="#0a1128" stroke-width="4" fill="none" stroke-linecap="round"/>
+</g>
+</svg>

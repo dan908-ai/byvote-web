@@ -4,7 +4,9 @@
     $nav ??= collect(\App\Http\Controllers\Admin\AdminController::SECTIONS)->map(fn ($v, $key) => [
         route('admin.index', $key), $v[0], $v[1], $key === $section, ['moderasi' => $pending, 'akun' => $flaggedCount][$key] ?? 0,
     ])->values()->all();
-    [$tag, $roleName, $menuLabel] = $role === 'panitia' ? ['PNT', 'Panitia event', 'PANITIA'] : ['ADM', 'Super admin', 'ADMIN'];
+    [$moods, $roleName, $menuLabel] = $role === 'panitia' ? [['panitia', 'calm', 'wink'], 'Panitia event', 'PANITIA'] : [['admin', 'star', 'wink'], 'Super admin', 'ADMIN'];
+    // Maskot profil tanpa tulisan, variasinya mengikuti akun.
+    $mascot = $moods[(auth()->id() ?? 0) % count($moods)];
 @endphp
 {{-- Tata letak khusus staf (admin/panitia, Figma D17): sidebar navy tetap di kiri, konten di kanan. --}}
 <div class="min-h-dvh lg:grid lg:grid-cols-[272px_1fr]">
@@ -31,9 +33,9 @@
             </ul>
         </nav>
         <div class="m-6 hidden items-center gap-3 rounded-card bg-navy-700 p-3.5 lg:flex">
-            <span class="grid size-10 place-items-center rounded-control bg-yellow text-xs font-bold text-navy">{{ $tag }}</span>
+            <img src="{{ asset("img/mascot/$mascot.svg") }}" alt="" width="40" height="40" class="size-10 shrink-0 rounded-control">
             <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold">{{ auth()->user()->name }}</span><span class="text-xs text-white/70">{{ $roleName }}</span></span>
-            <form method="POST" action="{{ route('logout') }}">@csrf
+            <form method="POST" action="{{ route('logout') }}" data-logout>@csrf
                 <button class="grid size-9 place-items-center rounded-control text-white/70 hover:bg-white/10 hover:text-white" aria-label="Keluar"><x-icon name="logout" size="16" /></button>
             </form>
         </div>
