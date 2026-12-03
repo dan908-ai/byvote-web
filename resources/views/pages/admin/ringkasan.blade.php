@@ -1,7 +1,7 @@
 <x-layouts.app title="Admin · Ringkasan" :bare="true">
     <x-admin-shell :section="$section" :pending="$pending" :flagged-count="$flaggedCount" title="Ringkasan <em>platform</em>">
         <x-slot:actions>
-            <a href="{{ route('admin.index', 'konversi') }}" class="btn btn-dark">Atur konversi <x-icon name="arrow-up-right" size="16" /></a>
+            <a href="{{ route('admin.index', 'konversi') }}" class="btn btn-dark">Atur konversi</a>
         </x-slot:actions>
 
         {{-- KPI --}}

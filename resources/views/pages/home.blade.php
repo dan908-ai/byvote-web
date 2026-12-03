@@ -11,7 +11,7 @@
             <h1 class="enter-rise relative mt-4 text-[40px] leading-[1.05] font-semibold tracking-[-0.03em]">Beli kuota, dapat <em>suara</em>, dukung jagoanmu</h1>
             <p class="enter-rise relative mt-3 text-sm leading-relaxed">Kuota yang kamu beli kini ikut jadi suara. Minimal 2 suara di setiap transaksi.</p>
             <div class="enter relative mt-5 grid grid-cols-2 gap-2.5" style="--i:3">
-                <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg px-3 text-[15px]">Mulai vote <x-icon name="arrow-up-right" size="16" /></a>
+                <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg px-3 text-[15px]">Mulai vote</a>
                 <a href="{{ route('shop') }}" class="btn btn-lg bg-white px-3 text-[15px] text-navy">Dapatkan suara</a>
             </div>
             <div class="enter relative mt-5 flex items-center gap-2.5 text-[13px]" style="--i:4">
@@ -63,8 +63,8 @@
                 Kuota yang memang kamu beli kini ikut jadi suara. Satu transaksi, minimal 2 suara, dan kamu bisa lihat jagoanmu naik secara live.
             </p>
             <div class="enter mt-8 flex flex-col justify-center gap-3 sm:flex-row" style="--i:3">
-                <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg">Mulai Vote <x-icon name="arrow-up-right" size="18" /></a>
-                <a href="{{ route('shop') }}" class="btn btn-lg border border-white bg-white text-navy hover:bg-cloud">Dapatkan Suara <x-icon name="arrow-up-right" size="18" /></a>
+                <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg">Mulai Vote</a>
+                <a href="{{ route('shop') }}" class="btn btn-lg border border-white bg-white text-navy hover:bg-cloud">Dapatkan Suara</a>
             </div>
         </div>
 
@@ -179,7 +179,7 @@
                 <a href="{{ route('events.index') }}" class="lift group flex min-h-[242px] flex-col justify-between rounded-card bg-navy p-6 text-white">
                     <div class="flex items-center justify-between">
                         <img src="{{ asset('img/byvote-logo-on-blue.svg') }}" alt="" width="80" height="40" loading="lazy" class="h-[34px] w-auto">
-                        <span class="grid size-8 place-items-center rounded-control bg-white/10 transition-transform duration-300 group-hover:rotate-45"><x-icon name="arrow-up-right" size="16" /></span>
+                        <span class="grid size-8 place-items-center rounded-control bg-white/10 transition-transform duration-300 group-hover:rotate-45"></span>
                     </div>
                     <div class="flex items-end justify-between">
                         <div>
@@ -191,7 +191,7 @@
                 </a>
                 <div class="flex items-center justify-between gap-4 rounded-card bg-yellow px-5 py-4">
                     <div><p class="text-xs font-medium">Ballot mulai</p><p class="text-2xl font-bold">Rp 2.000</p></div>
-                    <a href="{{ route('shop', ['tab' => 'ballot']) }}" class="btn btn-dark btn-sm">Beli Ballot <x-icon name="arrow-up-right" size="14" /></a>
+                    <a href="{{ route('shop', ['tab' => 'ballot']) }}" class="btn btn-dark btn-sm">Beli Ballot</a>
                 </div>
             </div>
         </div>
@@ -217,7 +217,7 @@
                     </li>
                 @endforeach
             </ul>
-            <a href="{{ route('events.index') }}" class="btn btn-dark btn-lg mt-6">Jelajahi Event <x-icon name="arrow-up-right" size="18" /></a>
+            <a href="{{ route('events.index') }}" class="btn btn-dark btn-lg mt-6">Jelajahi Event</a>
         </div>
 
         <div class="relative" data-reveal="right">
@@ -250,7 +250,7 @@
                     </ol>
                     <div class="mt-4 flex items-center justify-between text-xs">
                         <span class="text-ink-3">Diperbarui live</span>
-                        @if ($spotlight)<a href="{{ route('events.show', $spotlight) }}" class="inline-flex items-center gap-1 font-semibold">Lihat semua <x-icon name="arrow-up-right" size="12" /></a>@endif
+                        @if ($spotlight)<a href="{{ route('events.show', $spotlight) }}" class="inline-flex items-center gap-1 font-semibold">Lihat semua</a>@endif
                     </div>
                 </div>
             </div>
@@ -283,7 +283,7 @@
                     Arena yang lagi <em>seru</em>
                     <x-slot:lead>Voting ditutup sesuai jadwal. Jangan sampai jagoanmu tertinggal.</x-slot:lead>
                 </x-section-heading>
-                <a href="{{ route('events.index') }}" class="btn btn-outline shrink-0">Lihat semua event <x-icon name="arrow-up-right" size="16" /></a>
+                <a href="{{ route('events.index') }}" class="btn btn-outline shrink-0">Lihat semua event</a>
             </div>
             <div class="-mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-3">
                 @foreach ($events as $event)
@@ -335,7 +335,7 @@
                         </a>
                     @endforeach
                 </div>
-                <a href="{{ route('shop', ['tab' => 'ballot']) }}" class="btn btn-primary btn-lg shrink-0">Beli Ballot <x-icon name="arrow-up-right" size="18" /></a>
+                <a href="{{ route('shop', ['tab' => 'ballot']) }}" class="btn btn-primary btn-lg shrink-0">Beli Ballot</a>
             </div>
         </div>
     </section>
@@ -348,8 +348,8 @@
                 <h2 class="h-section mt-4">Cerita dari <em>para pendukung</em></h2>
             </div>
             <div class="hidden gap-2 sm:flex">
-                <button type="button" class="btn btn-outline btn-icon size-[52px]" data-carousel-prev aria-label="Cerita sebelumnya"><x-icon name="arrow-left" size="18" /></button>
-                <button type="button" class="btn btn-dark btn-icon size-[52px]" data-carousel-next aria-label="Cerita berikutnya"><x-icon name="arrow-right" size="18" /></button>
+                <button type="button" class="btn btn-outline btn-icon size-[52px]" data-carousel-prev aria-label="Cerita sebelumnya"><x-icon name="chevron-left" size="20" /></button>
+                <button type="button" class="btn btn-dark btn-icon size-[52px]" data-carousel-next aria-label="Cerita berikutnya"><x-icon name="chevron-right" size="20" /></button>
             </div>
         </div>
         <div class="-mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0" data-carousel-track>
@@ -379,7 +379,7 @@
             <p class="eyebrow">FAQ</p>
             <h2 class="h-section mt-4">Pertanyaan yang <em>sering ditanya</em></h2>
             <p class="lead mt-4">Jawaban singkat untuk yang paling sering ditanya.</p>
-            <a href="{{ route('help') }}" class="btn btn-outline mt-6">Pusat Bantuan <x-icon name="arrow-up-right" size="16" /></a>
+            <a href="{{ route('help') }}" class="btn btn-outline mt-6">Pusat Bantuan</a>
         </div>
         <div data-reveal="right">@include('partials.faq')</div>
     </section>
@@ -394,7 +394,7 @@
             <h2 class="h-section relative mx-auto max-w-[520px] sm:text-[3.25rem]">Jagoanmu butuh <em>suaramu</em> hari ini.</h2>
             <p class="relative mt-5 text-lg text-white">Pengguna baru? Ada 2 suara gratis untuk mulai.</p>
             <div class="relative mt-5 flex flex-col justify-center gap-3 sm:flex-row">
-                <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg">Mulai Vote <x-icon name="arrow-up-right" size="18" /></a>
+                <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg">Mulai Vote</a>
                 <a href="#cara-kerja" class="btn btn-lg border border-white bg-white text-navy hover:bg-cloud">Lihat Cara Kerja</a>
             </div>
         </div>

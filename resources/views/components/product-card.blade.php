@@ -19,6 +19,6 @@
         @endforeach
     </ul>
     <a href="{{ route('checkout.create', $product) }}" class="btn {{ $highlight ? 'btn-primary' : 'btn-dark' }} mt-6 w-full">
-        Beli & dapat suara <x-icon name="arrow-up-right" size="16" />
+        Beli & dapat suara
     </a>
 </article>

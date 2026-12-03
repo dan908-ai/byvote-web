@@ -32,7 +32,7 @@
                     </a>
                 @else
                     <a href="{{ route('login') }}" class="btn btn-ghost hidden sm:inline-flex">Masuk</a>
-                    <a href="{{ route('login') }}" class="btn btn-dark">Daftar <x-icon name="arrow-up-right" size="16" /></a>
+                    <a href="{{ route('login') }}" class="btn btn-dark">Daftar</a>
                 @endauth
             </div>
         </nav>

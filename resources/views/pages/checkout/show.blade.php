@@ -19,9 +19,9 @@
 
             <div class="mt-6 grid gap-3">
                 @if ($returnTo)
-                    <a href="{{ route('events.show', ['event' => $returnTo->category->event, 'kategori' => $returnTo->category_id, 'vote' => $returnTo->id]) }}" class="btn btn-primary btn-lg">Lanjut vote {{ $returnTo->name }} <x-icon name="arrow-right" size="18" /></a>
+                    <a href="{{ route('events.show', ['event' => $returnTo->category->event, 'kategori' => $returnTo->category_id, 'vote' => $returnTo->id]) }}" class="btn btn-primary btn-lg">Lanjut vote {{ $returnTo->name }}</a>
                 @else
-                    <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg">Pakai suara sekarang <x-icon name="arrow-right" size="18" /></a>
+                    <a href="{{ route('events.index', ['status' => 'buka']) }}" class="btn btn-primary btn-lg">Pakai suara sekarang</a>
                 @endif
                 <a href="{{ route('wallet') }}" class="btn btn-outline btn-lg">Lihat Dompet Suara</a>
             </div>

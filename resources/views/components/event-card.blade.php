@@ -33,11 +33,11 @@
         </div>
         <div class="mt-5 pt-0">
             @if ($status === 'segera')
-                <a href="{{ route('events.show', ['event' => $event, 'tab' => 'info']) }}" class="btn btn-outline w-full">Lihat detail <x-icon name="arrow-up-right" size="16" /></a>
+                <a href="{{ route('events.show', ['event' => $event, 'tab' => 'info']) }}" class="btn btn-outline w-full">Lihat detail</a>
             @elseif ($status === 'buka')
-                <a href="{{ route('events.show', $event) }}" class="btn btn-dark w-full">Masuk Arena <x-icon name="arrow-up-right" size="16" /></a>
+                <a href="{{ route('events.show', $event) }}" class="btn btn-dark w-full">Masuk Arena</a>
             @else
-                <a href="{{ route('events.show', ['event' => $event, 'tab' => 'klasemen']) }}" class="btn btn-outline w-full">Lihat hasil <x-icon name="arrow-up-right" size="16" /></a>
+                <a href="{{ route('events.show', ['event' => $event, 'tab' => 'klasemen']) }}" class="btn btn-outline w-full">Lihat hasil</a>
             @endif
         </div>
     </div>

@@ -96,10 +96,10 @@
                         <p class="flex items-center gap-2"><span class="text-[28px] font-bold tabular-nums">{{ $main->formattedPrice() }}</span><span class="vote-chip"><x-icon name="ballot" size="13" />+{{ $main->vote_reward }} suara</span></p>
                         <p class="text-xs text-ink-3">termasuk kuota {{ $main->quota_label }}</p>
                     </div>
-                    <a href="{{ route('checkout.create', $main) }}" class="btn btn-dark btn-lg">Beli kartu <x-icon name="arrow-up-right" size="18" /></a>
+                    <a href="{{ route('checkout.create', $main) }}" class="btn btn-dark btn-lg">Beli kartu</a>
                 </div>
                 @foreach ($kartu->skip(1) as $alt)
-                    <a href="{{ route('checkout.create', $alt) }}" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-deep hover:underline">Atau {{ $alt->name }} · {{ $alt->formattedPrice() }} <x-icon name="arrow-up-right" size="14" /></a>
+                    <a href="{{ route('checkout.create', $alt) }}" class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-deep hover:underline">Atau {{ $alt->name }} · {{ $alt->formattedPrice() }}</a>
                 @endforeach
             </div>
         </section>

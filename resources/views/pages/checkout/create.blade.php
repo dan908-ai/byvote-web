@@ -1,6 +1,6 @@
 <x-layouts.app title="Checkout">
     <section class="container-page max-w-3xl pt-10">
-        <a href="{{ route('shop', ['tab' => $product->type]) }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-2 hover:text-navy"><x-icon name="arrow-left" size="16" />Kembali ke toko</a>
+        <a href="{{ route('shop', ['tab' => $product->type]) }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-2 hover:text-navy"><x-icon name="chevron-left" size="16" />Kembali ke toko</a>
         <h1 class="h-section mt-2">Checkout</h1>
 
         @if ($returnTo)

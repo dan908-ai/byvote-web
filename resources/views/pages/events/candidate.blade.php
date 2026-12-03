@@ -2,7 +2,7 @@
 <x-layouts.app :title="$candidate->name.' · '.$event->name" :description="'Dukung '.$candidate->name.' ('.$candidate->origin.') di '.$event->name.'.'">
     <section class="container-page pt-8">
         <a href="{{ route('events.show', ['event' => $event, 'kategori' => $candidate->category_id]) }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-2 hover:text-navy">
-            <x-icon name="arrow-left" size="16" />{{ $event->name }} · {{ $candidate->category->name }}
+            <x-icon name="chevron-left" size="16" />{{ $event->name }} · {{ $candidate->category->name }}
         </a>
 
         <div class="mt-4 grid gap-6 lg:grid-cols-[400px_1fr]">

@@ -1,6 +1,6 @@
 <x-layouts.app title="Masuk" :bare="true" body-class="bg-white">
     <x-auth-shell>
-        <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-2 hover:text-navy"><x-icon name="arrow-left" size="16" />Kembali ke beranda</a>
+        <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-2 hover:text-navy"><x-icon name="chevron-left" size="16" />Kembali ke beranda</a>
         <h1 class="mt-3 text-[2.5rem] leading-[1.1] font-semibold tracking-[-0.02em]">Masuk pakai <em>nomor HP</em></h1>
         <p class="mt-3 text-ink-2">Tanpa kata sandi. Cukup kode OTP lewat SMS.</p>
 
@@ -15,7 +15,7 @@
             </div>
             @error('msisdn')<p id="msisdn-error" class="field-error">{{ $message }}</p>@enderror
             <p id="msisdn-help" class="mt-2 text-xs text-ink-3">Mulai dari angka 8. Nomor tidak pernah tampil publik.</p>
-            <button class="btn btn-dark btn-lg mt-6 w-full">Kirim kode OTP <x-icon name="arrow-up-right" size="18" /></button>
+            <button class="btn btn-dark btn-lg mt-6 w-full">Kirim kode OTP</button>
         </form>
 
         <div class="my-6 flex items-center gap-3 text-xs text-ink-3"><span class="h-px flex-1 bg-line"></span>belum punya nomor?<span class="h-px flex-1 bg-line"></span></div>

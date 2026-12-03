@@ -1,6 +1,6 @@
 <x-layouts.app title="Verifikasi OTP" :bare="true" body-class="bg-white">
     <x-auth-shell>
-        <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-2 hover:text-navy"><x-icon name="arrow-left" size="16" />Ganti nomor</a>
+        <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-2 hover:text-navy"><x-icon name="chevron-left" size="16" />Ganti nomor</a>
         <h1 class="mt-3 text-[2.5rem] leading-[1.1] font-semibold tracking-[-0.02em]">Masukkan <em>kode OTP</em></h1>
         <p class="mt-3 text-ink-2">Kode 6 digit dikirim ke {{ $masked }}. Berlaku 5 menit.</p>
 
@@ -25,7 +25,7 @@
                        @error('code') aria-invalid="true" aria-describedby="code-error" @enderror>
             </div>
             @error('code')<p id="code-error" class="field-error">{{ $message }}</p>@enderror
-            <button class="btn btn-dark btn-lg mt-6 w-full">Verifikasi &amp; masuk <x-icon name="arrow-up-right" size="18" /></button>
+            <button class="btn btn-dark btn-lg mt-6 w-full">Verifikasi &amp; masuk</button>
         </form>
         <form method="POST" action="{{ route('login.send') }}" class="mt-2">
             @csrf
