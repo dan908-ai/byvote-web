@@ -21,27 +21,15 @@
 
         <div class="mt-6 grid gap-6 xl:grid-cols-[1.6fr_1fr]">
             {{-- Grafik suara 14 hari --}}
-            @php $max = max(1, $chart->max('value')); @endphp
-            <section class="card p-6" data-reveal>
-                <div class="flex items-center justify-between gap-3">
-                    <h2 class="text-lg font-semibold">Suara masuk, 14 hari terakhir</h2>
-                    <span class="badge badge-live badge-dot bg-pink-50 text-pink-deep">Live</span>
-                </div>
-                <div class="mt-6 flex h-52 items-end gap-1.5 sm:gap-2" role="img" aria-label="Grafik batang suara per hari">
-                    @foreach ($chart as $i => $bar)
-                        <div class="group relative flex h-full flex-1 flex-col justify-end">
-                            <span class="pointer-events-none absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-full rounded-[4px] bg-navy px-1.5 py-0.5 text-[11px] whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100">{{ angka($bar['value']) }}</span>
-                            <span class="bar-grow block rounded-t-[4px] {{ $loop->last ? 'bg-blue' : 'bg-blue/25 group-hover:bg-blue/50' }} transition-colors" style="height:{{ max(2, round($bar['value'] / $max * 100)) }}%;--i:{{ $i }}"></span>
-                        </div>
-                    @endforeach
-                </div>
-                <div class="mt-2 flex justify-between text-[11px] text-ink-3 tabular-nums"><span>{{ $chart->first()['label'] }}</span><span>Hari ini</span></div>
-            </section>
+            <x-bar-chart :points="$chart" title="Suara masuk per hari" caption="Jumlah suara yang dikirim pendukung ke semua event selama 14 hari terakhir." x-label="Tanggal" :label-every="2" peak-label="Hari teramai" data-reveal>
+                <x-slot:badge><span class="badge badge-live badge-dot bg-pink-50 text-pink-deep">Live</span></x-slot:badge>
+            </x-bar-chart>
 
             {{-- Komposisi produk --}}
             @php $total = max(1, $mix->sum('n')); $colors = ['kartu' => 'bg-yellow', 'paket' => 'bg-blue', 'ballot' => 'bg-pink']; @endphp
             <section class="card p-6" data-reveal="right">
                 <h2 class="text-lg font-semibold">Sumber suara</h2>
+                <p class="mt-1 text-sm text-ink-2">Dari produk apa suara didapat (transaksi berhasil).</p>
                 <div class="mt-5 flex h-3 overflow-hidden rounded-[4px] bg-cloud">
                     @foreach ($mix as $m)<span class="{{ $colors[$m->type] ?? 'bg-navy' }}" style="width:{{ $m->n / $total * 100 }}%"></span>@endforeach
                 </div>
@@ -50,7 +38,7 @@
                         <li class="flex items-center gap-3">
                             <span class="size-2.5 rounded-[2px] {{ $colors[$m->type] ?? 'bg-navy' }}"></span>
                             <span class="flex-1 capitalize">{{ $m->type }}</span>
-                            <span class="text-ink-2 tabular-nums">{{ angka($m->n) }} trx</span>
+                            <span class="text-ink-2 tabular-nums">{{ angka($m->n) }} transaksi, {{ round($m->n / $total * 100) }}%</span>
                             <span class="w-24 text-right font-semibold tabular-nums">{{ angka($m->votes) }} suara</span>
                         </li>
                     @empty
