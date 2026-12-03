@@ -3,12 +3,13 @@
         ['home', 'Beranda', 'home', 'home'],
         ['events.index', 'Event', 'events.*', 'ticket'],
         ['shop', 'Toko', 'shop', 'store'],
-        ['wallet', 'Dompet', 'wallet', 'wallet'],
-        ['account', 'Akun', 'account', 'user'],
     ];
+    $items = array_merge($items, auth()->check()
+        ? [['wallet', 'Dompet', 'wallet', 'wallet'], ['account', 'Akun', 'account', 'user']]
+        : [['login', 'Masuk', 'login*', 'user']]);
 @endphp
 <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Navigasi bawah">
-    <ul class="grid grid-cols-5">
+    <ul @class(["grid", "grid-cols-5" => auth()->check(), "grid-cols-4" => ! auth()->check()])>
         @foreach ($items as [$route, $label, $pattern, $icon])
             @php $active = request()->routeIs($pattern); @endphp
             <li>

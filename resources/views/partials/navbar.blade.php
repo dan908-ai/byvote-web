@@ -6,6 +6,10 @@
         ['cara-kerja', 'Cara Kerja', null],
         ['help', 'Bantuan', 'help'],
     ];
+    // Dompet Suara hanya muncul setelah pengguna masuk.
+    if (auth()->check()) {
+        array_splice($links, 3, 0, [['wallet', 'Dompet Suara', 'wallet']]);
+    }
 @endphp
 <header @class(['z-30 pt-4 sm:pt-6', 'relative' => ! $overlay, 'absolute inset-x-0 top-0' => $overlay])>
     <div class="mx-auto w-full max-w-[1280px] px-4 sm:px-6 xl:px-0">
