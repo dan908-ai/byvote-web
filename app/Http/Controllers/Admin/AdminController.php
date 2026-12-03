@@ -20,7 +20,7 @@ class AdminController extends Controller
         'moderasi' => ['Moderasi pesan', 'message'],
         'audit' => ['Audit log', 'shield'],
         'akun' => ['Akun ditandai', 'eye-off'],
-        'event' => ['Review event', 'calendar'],
+        'event' => ['Kelola event', 'calendar'],
     ];
 
     public function index(Request $request, string $section = 'ringkasan')
@@ -36,11 +36,17 @@ class AdminController extends Controller
             'event' => ['events' => Event::withCount('candidates')->with('owner')->latest('start_at')->get()],
         };
 
-        return view('pages.admin.'.$section, $data + [
+        return view('pages.admin.'.$section, $data + self::shell($section));
+    }
+
+    /** Data bersama untuk sidebar admin. */
+    public static function shell(string $section): array
+    {
+        return [
             'section' => $section,
             'pending' => Vote::where('message', '<>', '')->where('is_hidden', false)->where('created_at', '>=', now()->subDay())->count(),
-            'flaggedCount' => $this->flaggedQuery()->count(),
-        ]);
+            'flaggedCount' => (new self)->flaggedQuery()->count(),
+        ];
     }
 
     private function summary(): array

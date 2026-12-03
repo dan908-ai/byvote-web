@@ -320,3 +320,16 @@ document.addEventListener('submit', (e) => {
 });
 $$('[data-logout-no]').forEach((b) => b.addEventListener('click', () => logoutDialog.close()));
 logoutDialog?.addEventListener('click', (e) => { if (e.target === logoutDialog) logoutDialog.close(); });
+
+/* Konfirmasi hapus (admin): form dengan data-confirm */
+const confirmDialog = $('#confirm-dialog');
+document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form.matches('[data-confirm]') || !confirmDialog || form.dataset.confirmed) return;
+    e.preventDefault();
+    $('[data-confirm-text]', confirmDialog).textContent = form.dataset.confirm;
+    confirmDialog.showModal();
+    $('[data-confirm-yes]', confirmDialog).onclick = () => { form.dataset.confirmed = '1'; confirmDialog.close(); form.submit(); };
+});
+$('[data-confirm-no]')?.addEventListener('click', () => confirmDialog.close());
+confirmDialog?.addEventListener('click', (e) => { if (e.target === confirmDialog) confirmDialog.close(); });

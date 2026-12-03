@@ -2,6 +2,8 @@
 @php
 $paths = [
     'arrow-up-right' => '<path d="M7 17 17 7M8 7h9v9"/>',
+    'pencil' => '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+    'trash' => '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
     'arrow-right' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'arrow-left' => '<path d="M19 12H5M11 18l-6-6 6-6"/>',
     'ballot' => '<path d="M4 13h16v7H4z"/><path d="M8 13V5h8v8"/><path d="m10 9 1.5 1.5L14 8"/>',

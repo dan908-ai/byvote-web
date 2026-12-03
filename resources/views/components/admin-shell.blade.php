@@ -48,7 +48,7 @@
                     <p class="text-sm text-ink-3">{{ $eyebrow }}</p>
                     <h1 class="mt-2 text-[2rem] leading-tight font-semibold tracking-[-0.02em] sm:text-[2.75rem]" data-words>{!! $title !!}</h1>
                 </div>
-                {{ $actions ?? '' }}
+                @isset($actions)<div class="flex flex-wrap items-center gap-2">{{ $actions }}</div>@endisset
             </div>
             <div class="mt-8">{{ $slot }}</div>
         </div>

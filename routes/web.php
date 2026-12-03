@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\CatalogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\EventController;
@@ -49,6 +50,16 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::put('/konversi', [AdminController::class, 'updateProducts'])->name('products.update');
+        Route::get('/konversi/baru', [CatalogController::class, 'productForm'])->name('products.create');
+        Route::post('/konversi/baru', [CatalogController::class, 'productSave'])->name('products.store');
+        Route::get('/konversi/{product}/ubah', [CatalogController::class, 'productForm'])->name('products.edit');
+        Route::put('/konversi/{product}/ubah', [CatalogController::class, 'productSave'])->name('products.save');
+        Route::delete('/konversi/{product}', [CatalogController::class, 'productDelete'])->name('products.destroy');
+        Route::get('/event/baru', [CatalogController::class, 'eventForm'])->name('events.create');
+        Route::post('/event/baru', [CatalogController::class, 'eventSave'])->name('events.store');
+        Route::get('/event/{event}/ubah', [CatalogController::class, 'eventForm'])->name('events.edit');
+        Route::put('/event/{event}/ubah', [CatalogController::class, 'eventSave'])->name('events.save');
+        Route::delete('/event/{event}', [CatalogController::class, 'eventDelete'])->name('events.destroy');
         Route::patch('/event/{event}/tayang', [AdminController::class, 'toggleEvent'])->name('events.toggle');
         Route::patch('/vote/{vote}/moderasi', [AdminController::class, 'toggleVote'])->name('votes.toggle');
         Route::patch('/user/{user}/blokir', [AdminController::class, 'toggleBlock'])->name('users.toggle');

@@ -52,6 +52,17 @@
             </div>
         </div>
     </dialog>
+    <dialog id="confirm-dialog" class="modal" aria-labelledby="confirm-title">
+        <div class="rounded-card bg-white p-6 text-center">
+            <img src="{{ asset('img/mascot/wow.svg').'?v=2' }}" alt="" width="88" height="88" class="mx-auto size-[88px] rounded-control">
+            <h2 id="confirm-title" class="mt-4 text-xl font-semibold">Yakin ingin menghapus?</h2>
+            <p class="mt-1 text-sm text-ink-2" data-confirm-text></p>
+            <div class="mt-6 grid grid-cols-2 gap-2">
+                <button type="button" class="btn btn-outline" data-confirm-no>Batal</button>
+                <button type="button" class="btn btn-dark" data-confirm-yes>Ya, hapus</button>
+            </div>
+        </div>
+    </dialog>
 @endauth
 <div id="toast-root" class="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center px-4" aria-live="polite" role="status">
     @if (session('toast'))
