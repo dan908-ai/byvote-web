@@ -70,6 +70,22 @@ class AuthFlowTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_resend_after_expiry_accepts_only_the_new_code(): void
+    {
+        $this->post('/masuk', ['msisdn' => '081234567890']);
+        $old = session('demo_otp');
+        $this->travel(OtpService::TTL_MINUTES + 1)->minutes();
+        $this->post('/masuk/verifikasi', ['code' => $old])->assertSessionHasErrors('code');
+
+        $this->post('/masuk', ['msisdn' => '081234567890'])->assertRedirect(route('login.verify'));
+        $new = session('demo_otp');
+        if ($new !== $old) {
+            $this->post('/masuk/verifikasi', ['code' => $old])->assertSessionHasErrors('code');
+        }
+        $this->post('/masuk/verifikasi', ['code' => $new])->assertRedirect();
+        $this->assertAuthenticated();
+    }
+
     public function test_otp_send_is_rate_limited(): void
     {
         for ($i = 0; $i < 3; $i++) {
