@@ -133,7 +133,7 @@ Foto kandidat adalah foto orang biasa dari Unsplash (lisensi gratis), bukan toko
 php artisan test
 ```
 
-52 tes fitur dan unit (209 assertion) mencakup: semua halaman publik, alur OTP (kode salah, kedaluwarsa, batas percobaan, rate limit), bonus sambutan sekali per nomor, FIFO saldo, saldo kurang, event tutup/segera, batas harian, validasi input, filter kata kasar dan escape XSS, vote anonim, checkout dan IDOR pesanan, Flow B kembali ke kandidat, hak akses panitia/admin, CSV injection, mass assignment role, header keamanan, dan geser tanggal database demo.
+53 tes fitur dan unit (212 assertion) mencakup: semua halaman publik, alur OTP (kode salah, kedaluwarsa, batas percobaan, rate limit), bonus sambutan sekali per nomor, FIFO saldo, saldo kurang, event tutup/segera, batas harian, validasi input, filter kata kasar dan escape XSS, vote anonim, checkout dan IDOR pesanan, Flow B kembali ke kandidat, hak akses panitia/admin, CSV injection, mass assignment role, header keamanan, dan geser tanggal database demo.
 
 ## Deploy ke Vercel
 

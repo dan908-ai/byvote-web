@@ -106,4 +106,13 @@ class AuthFlowTest extends TestCase
             $this->get($url)->assertRedirect('/masuk');
         }
     }
+
+    public function test_existing_user_can_log_in_again(): void
+    {
+        User::factory()->create(['msisdn' => '6281234567891']);
+
+        $this->post('/masuk', ['msisdn' => '081234567891']);
+        $this->post('/masuk/verifikasi', ['code' => session('demo_otp')])->assertRedirect('/dompet');
+        $this->assertAuthenticated();
+    }
 }

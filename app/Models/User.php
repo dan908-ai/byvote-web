@@ -55,6 +55,12 @@ class User extends Authenticatable
     }
 
     /** Saldo suara yang masih berlaku. */
+    /** Login memakai OTP, tabel users tidak punya kolom password. */
+    public function getAuthPassword(): ?string
+    {
+        return null;
+    }
+
     public function voteBalance(): int
     {
         return (int) $this->voteCredits()->usable()->sum('remaining');
