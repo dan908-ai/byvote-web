@@ -115,7 +115,7 @@
     .progress { @apply h-1.5 w-full overflow-hidden rounded-full bg-cloud; }
     .progress > span { @apply block h-full rounded-full bg-blue transition-[width] duration-500; }
 
-    .avatar { @apply inline-grid shrink-0 place-items-center overflow-hidden rounded-control bg-blue-50 text-xs font-bold text-blue-deep; }
+    .avatar { @apply inline-grid shrink-0 place-items-center overflow-hidden rounded-control bg-blue-50 text-xs font-bold text-navy; }
     .avatar img { @apply size-full object-cover; }
 
     .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-control focus:bg-navy focus:px-4 focus:py-3 focus:text-white; }

@@ -17,6 +17,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     {{ $preload }}
+    @foreach (['node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2', 'node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2'] as $font)
+        <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset($font) }}" crossorigin>
+    @endforeach
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-dvh {{ $bodyClass ?? 'bg-cloud' }}">

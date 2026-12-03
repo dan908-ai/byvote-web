@@ -120,6 +120,7 @@
                             </ol>
                         </div>
                     @else
+                        <h2 class="sr-only">Kandidat {{ $active?->name }}</h2>
                         <div class="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
                             @foreach ($ranked as $i => $c)
                                 <x-candidate-card :candidate="$c" :event="$event" :rank="$i + 1" :total="$total" :my-votes="(int) ($myVotes[$c->id] ?? 0)" :eager="$i < 2" />

@@ -26,6 +26,7 @@
                 <a href="{{ route('events.index') }}" class="btn btn-dark mt-6">Lihat semua event</a>
             </div>
         @else
+            <h2 class="sr-only">Daftar event</h2>
             <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                 @foreach ($events as $event)
                     <x-event-card :event="$event" />
