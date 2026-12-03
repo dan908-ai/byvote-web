@@ -30,7 +30,7 @@
     @include('partials.navbar', ['overlay' => $overlayNav ?? false])
 @endunless
 
-<main id="konten" @class(['pb-24 lg:pb-0' => ! $bare])>
+<main id="konten" @class(['pb-28 lg:pb-0' => ! $bare])>
     {{ $slot }}
 </main>
 
