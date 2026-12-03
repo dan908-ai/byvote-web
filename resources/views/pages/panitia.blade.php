@@ -15,7 +15,7 @@
             </div>
 
             <div class="mt-6 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-<x-bar-chart :points="$hourly->map(fn ($h) => ['label' => $h['label'].'.00', 'value' => $h['value']])" title="Suara masuk per jam" caption="Suara yang masuk ke event ini dalam 24 jam terakhir, dikelompokkan per jam." x-label="Jam (WIB)" :label-every="4" peak-label="Jam teramai" data-reveal />
+<x-bar-chart :points="$hourly->map(fn ($h) => ['label' => $h['label'].'.00', 'value' => $h['value']])" title="Suara masuk per jam" caption="Suara yang masuk ke event ini dalam 24 jam terakhir, dikelompokkan per jam." x-label="Jam (WIB)" :label-every="4" peak-label="Jam teramai" class="self-start" data-reveal />
                 <section class="card p-6">
                     <div class="flex items-center justify-between gap-3">
                         <div><h2 class="text-lg font-semibold">Klasemen</h2><p class="mt-1 text-sm text-ink-2">5 teratas per kategori, persen dari total kategori.</p></div>

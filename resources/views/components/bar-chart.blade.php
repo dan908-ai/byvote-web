@@ -34,6 +34,7 @@
     <div class="mt-6 grid grid-cols-[auto_1fr] gap-x-3">
         {{-- Sumbu Y --}}
         <div class="relative h-56 text-right text-[11px] text-ink-3 tabular-nums" aria-hidden="true">
+            <span class="invisible block h-0 overflow-hidden">{{ angka($top) }}</span>
             @foreach ($ticks as $i => $t)
                 <span class="absolute right-0 -translate-y-1/2" style="top:{{ $i * 25 }}%">{{ angka($t) }}</span>
             @endforeach
@@ -45,10 +46,10 @@
             @endforeach
             <div class="absolute inset-0 flex items-end gap-[3px] sm:gap-1.5">
                 @foreach ($points as $i => $p)
-                    @php $h = $p['value'] / $top * 100; $isPeak = $i === $peakIdx && $p['value'] > 0; $isLast = $loop->last; @endphp
+                    @php $h = $p['value'] / $top * 100; $isPeak = $i === $peakIdx && $p['value'] > 0; $isLast = $loop->last; $n = $points->count(); $edge = $i < $n * 0.2 ? 'left-0' : ($i >= $n * 0.8 ? 'right-0' : 'left-1/2 -translate-x-1/2'); $tipAt = min(max(1, $h), 62); @endphp
                     <div class="group relative flex h-full flex-1 items-end" tabindex="0" aria-label="{{ $p['label'] }}: {{ angka($p['value']) }} {{ $unit }}">
                         <span @class(['bar-grow block w-full rounded-t-[4px] transition-colors', 'bg-blue' => $isPeak || $isLast, 'bg-blue/30 group-hover:bg-blue/60 group-focus:bg-blue/60' => ! $isPeak && ! $isLast]) style="height:{{ max(1, $h) }}%;--i:{{ $i }}"></span>
-                        <span class="pointer-events-none absolute left-1/2 z-10 -translate-x-1/2 rounded-control bg-navy px-2.5 py-1.5 text-center text-[11px] whitespace-nowrap text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus:opacity-100" style="bottom:calc({{ max(1, $h) }}% + 8px)">
+                        <span class="pointer-events-none absolute {{ $edge }} z-10 rounded-control bg-navy px-2.5 py-1.5 text-center text-[11px] whitespace-nowrap text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus:opacity-100" style="bottom:calc({{ $tipAt }}% + 8px)">
                             <span class="block text-white/70">{{ $p['label'] }}</span><b class="text-sm tabular-nums">{{ angka($p['value']) }}</b> {{ $unit }}
                         </span>
                     </div>
