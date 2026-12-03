@@ -226,6 +226,7 @@ dialog.modal::backdrop { background: rgb(10 17 40 / 0.55); }
 
 /* Navigasi antarhalaman: navbar diam di tempat, isi halaman berganti halus */
 html { scrollbar-gutter: stable; }
+html, body { overflow-x: clip; }
 .site-nav { view-transition-name: site-nav; }
 .bottom-nav { view-transition-name: bottom-nav; }
 @media (prefers-reduced-motion: no-preference) {
