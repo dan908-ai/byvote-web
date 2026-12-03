@@ -1,5 +1,5 @@
-<footer class="container-page pt-16 pb-28 lg:pb-12">
-    <div class="rounded-card bg-navy px-6 py-10 text-white sm:px-10">
+<footer class="mt-16 bg-navy pb-24 text-white lg:pb-0">
+    <div class="container-page py-14">
         <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
             <div>
                 <img src="{{ asset('img/byvote-logo-on-blue.svg') }}" alt="by.vote" width="120" height="60" loading="lazy" class="h-14 w-auto">

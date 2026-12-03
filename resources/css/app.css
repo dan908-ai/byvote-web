@@ -188,3 +188,33 @@ dialog.sheet::backdrop { background: rgb(10 17 40 / 0.55); }
     [data-cd-part].tick { display: inline-block; animation: tick .35s cubic-bezier(.2,.8,.2,1); }
     dialog.sheet[open] { animation: fade-up .3s cubic-bezier(.2,.8,.2,1); }
 }
+
+/* ---- Admin & animasi referensi (teks per kata, pita marquee, parallax scroll) ---- */
+@layer components {
+    .chip-filter { @apply inline-flex min-h-9 items-center rounded-control border border-line bg-white px-3.5 text-sm font-medium text-ink-2 transition-colors hover:border-navy hover:text-navy; }
+    .chip-filter.is-on { @apply border-navy bg-navy text-white; }
+    .band { @apply overflow-hidden bg-navy py-6 text-white sm:py-8; }
+    .band-track { @apply flex w-max items-center gap-10 text-[2.5rem] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap sm:text-[4.5rem]; }
+    .band-track em { @apply text-yellow; }
+    .band-track .dot { @apply inline-block size-3 rounded-[3px] bg-yellow sm:size-4; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Judul muncul per kata: blur → tajam (tanpa opacity, aman untuk LCP) */
+    .js [data-words] .w { display: inline-block; filter: blur(10px); transform: translateY(.35em); transition: filter .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--w, 0) * 55ms); }
+    .js [data-words].is-in .w { filter: none; transform: none; }
+
+    .bar-grow { transform-origin: bottom; animation: bar-grow .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 40ms + 150ms); }
+    @keyframes bar-grow { from { transform: scaleY(0); } }
+
+    .band-track { animation: marquee 28s linear infinite; }
+    .band-track.is-rev { animation-direction: reverse; }
+
+    /* Parallax berbasis scroll (Chrome/Edge); browser lain cukup tampil statis */
+    @supports (animation-timeline: view()) {
+        .scroll-zoom { animation: scroll-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+        @keyframes scroll-zoom { from { transform: scale(.9) translateY(40px); } to { transform: none; } }
+        .scroll-drift { animation: scroll-drift linear both; animation-timeline: view(); }
+        @keyframes scroll-drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+    }
+}

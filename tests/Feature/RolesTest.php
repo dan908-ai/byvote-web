@@ -59,6 +59,23 @@ class RolesTest extends TestCase
         $this->actingAs($admin)->patch("/admin/user/{$admin->id}/blokir")->assertStatus(422);
     }
 
+    public function test_admin_sections_render_and_conversion_can_be_updated(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $this->makeEvent();
+        foreach (['ringkasan', 'konversi', 'moderasi', 'audit', 'akun', 'event'] as $s) {
+            $this->actingAs($admin)->get("/admin/$s")->assertOk();
+        }
+        $this->actingAs($admin)->get('/admin/tidak-ada')->assertNotFound();
+
+        $p = \App\Models\Product::create(['type' => 'ballot', 'slug' => 'uji', 'name' => 'Uji', 'price' => 2000, 'vote_reward' => 2]);
+        $this->actingAs($admin)->put('/admin/konversi', ['products' => [$p->id => ['vote_reward' => 1, 'is_active' => 1]]])->assertSessionHasErrors();
+        $this->actingAs($admin)->put('/admin/konversi', ['products' => [$p->id => ['vote_reward' => 4, 'is_active' => 0]]])->assertRedirect();
+        $this->assertSame(4, $p->fresh()->vote_reward);
+        $this->assertFalse($p->fresh()->is_active);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'conversion.update']);
+    }
+
     public function test_panitia_cannot_moderate(): void
     {
         $panitia = User::factory()->panitia()->create();

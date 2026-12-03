@@ -259,3 +259,45 @@ $$('[data-carousel]').forEach((root) => {
     $('[data-carousel-prev]', root)?.addEventListener('click', () => go(-1));
     $('[data-carousel-next]', root)?.addEventListener('click', () => go(1));
 });
+
+/* Judul muncul per kata (gaya referensi): pecah teks jadi <span class="w"> tanpa mengubah <em>. */
+if (motionOk) {
+    const heads = $$('[data-words], main h1, .h-section');
+    let n = 0;
+    const split = (el) => {
+        el.setAttribute('data-words', '');
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach((t) => {
+            const frag = document.createDocumentFragment();
+            t.textContent.split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.append(part); return; }
+                const s = document.createElement('span');
+                s.className = 'w';
+                s.style.setProperty('--w', n++);
+                s.textContent = part;
+                frag.append(s);
+            });
+            t.replaceWith(frag);
+        });
+    };
+    const wio = 'IntersectionObserver' in window && new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); wio.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    heads.forEach((h) => { n = 0; split(h); wio ? wio.observe(h) : h.classList.add('is-in'); });
+}
+
+/* Admin: tombol +/- konversi dan hitung ulang Rp per suara */
+$$('[data-conv-row]').forEach((row) => {
+    const input = $('input[type=number]', row);
+    const rate = $('[data-conv-rate]', row);
+    const sync = () => {
+        input.value = Math.min(1000, Math.max(2, Math.round(Number(input.value) || 2)));
+        rate.textContent = fmt(Math.floor(Number(row.dataset.price) / Number(input.value)));
+        replay(input, 'bump');
+    };
+    $$('[data-conv-step]', row).forEach((b) => b.addEventListener('click', () => { input.value = Number(input.value) + Number(b.dataset.convStep); sync(); }));
+    input.addEventListener('change', sync);
+});

@@ -262,6 +262,19 @@
         </div>
     </section>
 
+    {{-- Pita teks berjalan (referensi animasi) --}}
+    <div class="band" aria-hidden="true">
+        @foreach ([false, true] as $rev)
+            <div @class(['scroll-drift', 'mt-3 opacity-40' => $rev])>
+                <div @class(['band-track', 'is-rev' => $rev])>
+                    @for ($k = 0; $k < 2; $k++)
+                        <span>Beli by.U</span><span class="dot"></span><span>Dapat <em>suara</em></span><span class="dot"></span><span>Dukung jagoanmu</span><span class="dot"></span><span>Pantau live</span><span class="dot"></span>
+                    @endfor
+                </div>
+            </div>
+        @endforeach
+    </div>
+
     {{-- EVENT BERLANGSUNG --}}
     <section class="bg-cloud py-20 sm:py-[120px]">
         <div class="container-page">

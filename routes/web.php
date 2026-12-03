@@ -48,8 +48,10 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/', [AdminController::class, 'index'])->name('index');
+        Route::put('/konversi', [AdminController::class, 'updateProducts'])->name('products.update');
+        Route::patch('/event/{event}/tayang', [AdminController::class, 'toggleEvent'])->name('events.toggle');
         Route::patch('/vote/{vote}/moderasi', [AdminController::class, 'toggleVote'])->name('votes.toggle');
         Route::patch('/user/{user}/blokir', [AdminController::class, 'toggleBlock'])->name('users.toggle');
+        Route::get('/{section?}', [AdminController::class, 'index'])->name('index');
     });
 });
