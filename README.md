@@ -53,159 +53,121 @@ Klasemen, feed dukungan, dan Top 10 Pendukung tampil secara live.
 - Pesan dukungan maksimal 100 karakter dan disaring dari kata kasar.
 - Satu nomor = satu akun; suara sambutan hanya sekali per nomor.
 
-## Teknologi
+## Arsitektur
 
-- **Laravel 13** (PHP 8.3+), Blade, Eloquent
-- **Tailwind CSS 4** + Vite, JavaScript vanilla kecil (±1,4 KB gzip), tanpa framework frontend
-- Font self-hosted: Plus Jakarta Sans (teks) dan Instrument Serif italic (hanya aksen di headline)
-- Database: **SQLite** (lokal & demo) atau **PostgreSQL** (mis. Neon)
-- Hosting: **Vercel** dengan runtime komunitas `vercel-php`
+Repo ini berisi dua aplikasi yang di-deploy terpisah:
 
-## Struktur database
+| Folder | Isi | Deploy |
+|---|---|---|
+| `backend/` | **Laravel 13** sebagai API JSON (`/api/...`), login token **Sanctum**, Eloquent, seeder data demo | Proyek Vercel sendiri, runtime `vercel-php` |
+| `frontend/` | Aplikasi web **Vite + Tailwind CSS 4 + JavaScript vanilla** (SPA), desain sama dengan versi sebelumnya | Proyek Vercel sendiri, preset Vite |
 
-```
-users ──< orders >── products
-  │         │
-  │         └──< vote_credits      (Dompet Suara: amount, remaining, expires_at)
-  │
-  ├──< votes >── candidates >── categories >── events
-  │
-  ├──< audit_logs
-  └── otp_codes (per nomor)
-```
+Frontend memanggil backend lewat `VITE_API_URL`, dan backend hanya menerima origin yang ada di `FRONTEND_URL` (CORS). Token login disimpan di `localStorage` dan dikirim sebagai `Authorization: Bearer`.
 
-| Tabel | Isi utama |
-|---|---|
-| `users` | nama tampilan, `msisdn` (unik, tidak pernah tampil publik), role `user/panitia/admin`, `hide_name`, `is_blocked` |
-| `otp_codes` | hash kode OTP, percobaan, kedaluwarsa |
-| `products` | jenis `kartu/paket/ballot`, harga, `vote_reward` (≥ 2) |
-| `orders` | kode ULID, produk, total, metode bayar, status |
-| `vote_credits` | sumber suara, jumlah, sisa, tanggal kedaluwarsa |
-| `events`, `categories`, `candidates` | Event → Kategori → Kandidat, `votes_count` sebagai cache total |
-| `votes` | jumlah, pesan, anonim, `is_hidden` (moderasi) |
-| `audit_logs` | jejak login, transaksi, vote, moderasi |
-
-Migrasi ada di `database/migrations`, seeder demo di `database/seeders`.
+Database: **PostgreSQL** (mis. Neon) untuk data permanen, atau snapshot **SQLite** demo bila `DATABASE_URL` kosong.
 
 ## Menjalankan di lokal
 
-Prasyarat: PHP 8.3+ (ekstensi `pdo_sqlite`), Composer, Node.js 20+.
+Prasyarat: PHP 8.3+, Composer, Node.js 20+.
 
 ```bash
-git clone https://github.com/dan908-ai/byvote-web.git
-cd byvote-web
-composer setup        # install, .env, key, migrate --seed, build aset
-php artisan serve     # buka http://localhost:8000
-```
-
-Atau langkah manual:
-
-```bash
+# backend, http://localhost:8000
+cd backend
 composer install
 cp .env.example .env && php artisan key:generate
-touch database/database.sqlite
-php artisan migrate --seed
-npm install && npm run build
+touch database/database.sqlite && php artisan migrate --seed
 php artisan serve
+
+# frontend, http://localhost:5173 (terminal lain)
+cd frontend
+cp .env.example .env.local     # VITE_API_URL=http://localhost:8000
+npm install && npm run dev
 ```
 
 ### Akun demo
 
-Masuk di `/masuk` dengan nomor berikut. Kode OTP ditampilkan di layar verifikasi (mode prototipe).
+Masuk di `/masuk`. Kode OTP tampil di layar (mode prototipe, `BYVOTE_SHOW_DEMO_OTP=true`), dan halaman masuk juga punya tombol pintas untuk tiap akun.
 
 | Peran | Nomor | Catatan |
 |---|---|---|
-| Pengguna | `0812 3456 0001` | Raka, punya saldo ±25 suara dan 3 suara yang segera kedaluwarsa |
+| Pengguna | `0812 3456 0001` | Raka, punya saldo suara dan suara yang segera kedaluwarsa |
+| Pengguna | `0812 3456 0002` | Bu Sari |
+| Pengguna | `0812 3456 0003` | Dimas |
 | Panitia | `0811 0000 0002` | Dashboard `/panitia` + ekspor CSV |
-| Admin | `0811 0000 0001` | `/admin`: konversi, moderasi, audit |
+| Admin | `0811 0000 0001` | `/admin`: ringkasan, konversi, moderasi, audit, akun, event |
 
 Nomor lain yang valid otomatis membuat akun baru dengan 2 suara sambutan.
 
-### Data demo
+Seeder membuat 9 produk, 25 akun, 4 event, 7 kategori, 35 kandidat, ±400 vote, beserta pesanan dan kredit suara yang konsisten. Foto kandidat adalah foto orang biasa dari Unsplash, bukan tokoh publik.
 
-Seeder membuat 9 produk, 25 akun, 4 event (2 buka, 1 segera, 1 selesai), 7 kategori, 35 kandidat, ±400 vote, beserta pesanan dan kredit suara yang konsisten (total suara kandidat = jumlah tabel `votes`, dan setiap suara terpakai berasal dari kredit pembelian).
+## API
 
-Foto kandidat adalah foto orang biasa dari Unsplash (lisensi gratis), bukan tokoh publik.
+Semua endpoint di bawah `/api`, jawaban JSON.
+
+| Akses | Endpoint |
+|---|---|
+| Publik | `GET home`, `GET events`, `GET events/{slug}`, `GET events/{slug}/live`, `GET events/{slug}/candidates/{id}`, `GET shop`, `GET products/{slug}` |
+| Masuk | `POST auth/otp`, `POST auth/verify` (mengembalikan token), `GET me`, `POST auth/logout` |
+| Pengguna | `GET payment-methods`, `POST checkout/{slug}`, `GET orders/{code}`, `POST vote/{id}`, `GET wallet`, `GET/PUT account` |
+| Panitia | `GET panitia`, `GET panitia/events/{slug}/export` (CSV) |
+| Admin | `admin/counts`, `summary`, `moderation`, `audit`, `accounts`, `products`, `events`, plus aksi ubah/hapus |
 
 ## Tes
 
 ```bash
-php artisan test
+cd backend && php artisan test
 ```
 
-53 tes fitur dan unit (212 assertion) mencakup: semua halaman publik, alur OTP (kode salah, kedaluwarsa, batas percobaan, rate limit), bonus sambutan sekali per nomor, FIFO saldo, saldo kurang, event tutup/segera, batas harian, validasi input, filter kata kasar dan escape XSS, vote anonim, checkout dan IDOR pesanan, Flow B kembali ke kandidat, hak akses panitia/admin, CSV injection, mass assignment role, header keamanan, dan geser tanggal database demo.
+## Deploy ke Vercel (dua proyek)
 
-## Deploy ke Vercel
+### 1. Backend
 
-Laravel berjalan sebagai satu Vercel Function lewat runtime [`vercel-php`](https://github.com/vercel-community/php). File penting:
-
-| File | Fungsi |
+| Pengaturan | Nilai |
 |---|---|
-| `vercel.json` | runtime PHP, build Vite, routing (aset statis dulu, sisanya ke Laravel), cache header, env |
-| `api/index.php` | entry point: siapkan `/tmp/storage`, siapkan database demo, lalu jalankan `public/index.php` |
-| `database/demo.sqlite` | snapshot skema + data demo (`php artisan byvote:snapshot`) |
-| `app/Support/DemoDatabase.php` | salin snapshot ke `/tmp` saat cold start dan geser semua tanggal ke “sekarang” |
+| Root Directory | `backend` |
+| Framework Preset | Other (build diatur `backend/vercel.json`) |
+| Env `APP_KEY` | hasil `php artisan key:generate --show` |
+| Env `APP_URL` | URL backend, mis. `https://byvote-api.vercel.app` |
+| Env `FRONTEND_URL` | URL frontend, mis. `https://byvote-web.vercel.app` (pisahkan dengan koma bila lebih dari satu) |
+| Env `DATABASE_URL` | otomatis terisi saat database Neon dihubungkan lewat tab **Storage** |
 
-Langkah:
+Saat cold start pertama, backend menjalankan `byvote:ensure-db`: migrasi dan, bila database masih kosong, mengisi data demo. Untuk mengulang data demo dari awal, ganti nilai env `BYVOTE_RESEED_KEY` (bebas, mis. `ulang-1`) lalu redeploy.
 
-1. Import repo ini di Vercel (Framework Preset: **Other**). `vercel.json` sudah mengatur build.
-2. Tambah environment variable **`APP_KEY`** (hasil `php artisan key:generate --show`) sebagai *Sensitive*.
-3. Deploy.
+Tanpa `DATABASE_URL`, backend memakai snapshot SQLite di `/tmp` (data bisa hilang saat instance di-recycle). Perbarui snapshot setelah mengubah migrasi atau seeder dengan `php artisan byvote:snapshot`.
 
-### Catatan database di Vercel
+### 2. Frontend
 
-Filesystem Vercel hanya bisa ditulis di `/tmp` dan tiap instance function punya `/tmp` sendiri. Mode default (SQLite demo) cocok untuk presentasi: data selalu segar dan event selalu berlangsung, tetapi **vote baru bisa hilang saat instance di-recycle** dan tidak dibagi antar-instance.
+| Pengaturan | Nilai |
+|---|---|
+| Root Directory | `frontend` |
+| Framework Preset | Vite (diatur `frontend/vercel.json`) |
+| Env `VITE_API_URL` | URL backend tanpa `/api`, mis. `https://byvote-api.vercel.app` |
 
-Untuk data permanen, pakai Postgres gratis (mis. **Neon** dari Vercel Marketplace):
-
-```bash
-# di Vercel → Settings → Environment Variables
-DB_CONNECTION=pgsql
-DB_URL=postgres://user:pass@host/db?sslmode=require
-CACHE_STORE=database
-
-# sekali dari laptop, arahkan .env ke DB yang sama lalu:
-php artisan migrate --seed --force
-```
-
-Setelah membuat perubahan migrasi atau seeder, perbarui snapshot demo:
-
-```bash
-php artisan byvote:snapshot
-```
+`VITE_API_URL` dibaca saat build, jadi redeploy frontend setiap kali nilainya berubah.
 
 ## Keamanan
 
-- **Autentikasi** nomor + OTP 6 digit (di-hash bcrypt, berlaku 5 menit, maksimal 5 percobaan, sekali pakai), session di-regenerate saat login.
-- **Rate limit**: kirim OTP 3/menit per IP dan 10/jam per nomor, verifikasi 10/menit, vote 20/menit, checkout 10/menit, endpoint live 60/menit.
-- **Otorisasi**: middleware `role:panitia` / `role:admin`, panitia hanya melihat event miliknya, pesanan hanya bisa dibuka pemiliknya (cegah IDOR).
+- **Autentikasi** nomor + OTP 6 digit (disimpan sebagai hash, berlaku 5 menit, maksimal 5 percobaan, sekali pakai), lalu token Sanctum. Token dicabut saat keluar atau saat akun dibekukan.
+- **Rate limit** untuk kirim OTP, verifikasi, vote, checkout, dan endpoint live.
+- **Otorisasi**: `role:panitia` / `role:admin`, staf tidak bisa memakai endpoint pelanggan, panitia hanya melihat event miliknya, pesanan hanya bisa dibuka pemiliknya.
 - **Integritas suara**: transaksi database + kunci baris, cek saldo, kedaluwarsa, status event, dan batas harian di server.
-- **Input**: validasi server-side, `role`/`is_blocked` tidak bisa di-mass-assign, open redirect setelah login diblokir, CSV export dinetralkan dari formula injection.
-- **Output**: semua teks di-escape Blade; nomor HP tidak pernah tampil (hanya versi tersamar di halaman akun pemilik).
-- **Header**: Content-Security-Policy dengan nonce, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `COOP`, HSTS di HTTPS.
-- **Cookie**: session terenkripsi, `Secure`, `HttpOnly`, `SameSite=Lax`, CSRF token di setiap form.
-- `composer audit` dan `npm audit`: 0 kerentanan saat dibuat.
-
-## Aksesibilitas & performa
-
-- Kontras warna mengikuti WCAG AA, target sentuh ≥ 44 px, skip link, fokus terlihat, label form, `prefers-reduced-motion`.
-- Satu radius untuk wadah (12 px) dan satu untuk kontrol (8 px); foto kandidat berbentuk kotak, bukan bulat.
-- Serif italic hanya untuk aksen headline; teks informasi selalu sans tegak agar mudah dibaca.
-- Gambar WebP berukuran pas dengan `width`/`height` (tanpa layout shift), lazy-load di bawah lipatan, preload gambar hero.
-- CSS ±10 KB dan JS ±1,4 KB (gzip), font self-hosted dengan `font-display: swap`, aset di-cache 1 tahun (immutable).
+- **Input/output**: validasi server-side, `role`/`is_blocked` tidak bisa di-mass-assign, CSV dinetralkan dari formula injection, frontend meng-escape semua teks, nomor HP tidak pernah dikirim utuh.
+- **CORS** hanya untuk origin frontend yang terdaftar.
 
 ## Struktur folder
 
 ```
-app/
-  Http/Controllers/     Home, Event, Shop, Checkout, Vote, Wallet, Account, Auth, Panitia, Admin
-  Http/Middleware/      EnsureRole, SecurityHeaders
-  Models/               User, Product, Order, VoteCredit, Event, Category, Candidate, Vote, AuditLog, OtpCode
-  Services/             VoteService, OrderService, OtpService, ProfanityFilter
-  Support/              helpers (rupiah, angka), DemoDatabase
-database/               migrations, seeders, demo.sqlite
-resources/views/        components (kartu, ikon, layout), pages, partials
-api/index.php           entry Vercel
+backend/
+  app/Http/Controllers/Api/   Auth, Public, Customer, Panitia, Admin
+  app/Services/               VoteService, OrderService, OtpService, ProfanityFilter
+  app/Support/                Present (bentuk JSON), DemoDatabase, helpers
+  database/                   migrations, seeders, demo.sqlite
+  routes/api.php, api/index.php (entry Vercel), vercel.json
+frontend/
+  src/pages/                  home, events, shop, account, auth, help, panitia, admin
+  src/lib/                    api, format, ui, nav, ikon
+  src/components.js, layout.js, main.js (router)
+  public/img, vercel.json
 ```
 
 ## Lisensi
