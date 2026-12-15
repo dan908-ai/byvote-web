@@ -1,11 +1,14 @@
 <p align="center">
-  <img src="public/img/byvote-logo-on-light.svg" alt="by.vote" width="180">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="frontend/public/img/byvote-logo-on-blue.svg">
+    <img src="frontend/public/img/byvote-logo-on-light.svg" alt="by.vote" width="200">
+  </picture>
 </p>
 
 <h1 align="center">by.vote</h1>
 
 <p align="center">
-  <strong>Beli by.U, Dapat Suara, Dukung Jagoanmu.</strong><br>
+  <strong>Beli Kuota, Dapat Suara, Dukung Jagoanmu.</strong><br>
   Konsep e-voting berbasis pembelian produk by.U untuk tugas Sistem Informasi tim Inlife.
 </p>
 
