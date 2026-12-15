@@ -41,4 +41,10 @@ if ($driver === 'sqlite') {
     }
 }
 
+// Entry ini ada di /api, jadi Symfony akan menganggap /api sebagai base path dan
+// memotongnya dari URL. Samakan dengan entry public/index.php agar /api/... tetap utuh.
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+$_SERVER['PHP_SELF'] = '/index.php';
+$_SERVER['SCRIPT_FILENAME'] = __DIR__.'/../public/index.php';
+
 require __DIR__.'/../public/index.php';
